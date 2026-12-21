@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espresso — Know what’s left</title>
+<meta name="description" content="See how much Claude, Codex and Antigravity usage you have left in your Mac menu bar.">
+<meta name="theme-color" content="#0b0c0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Espresso — Know what’s left">
+<meta property="og:description" content="See how much Claude, Codex and Antigravity usage you have left in your Mac menu bar.">
+<meta property="og:url" content="https://jodieflacko.github.io/espresso/">
+<meta property="og:image" content="https://jodieflacko.github.io/espresso/og.jpg">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="awake.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="antigravity" viewBox="6.7 6.4 86.6 86.6"><path d="M85.2843 88.0301C90.1329 91.6664 97.4057 89.2422 90.7389 82.5755C70.7389 63.1816 74.9813 9.84827 50.1329 9.84827C25.2843 9.84827 29.5267 63.1816 9.52673 82.5755C2.25402 89.8483 10.1328 91.6664 14.9813 88.0301C33.7692 75.3028 32.5571 52.8786 50.1329 52.8786C67.7086 52.8786 66.4965 75.3028 85.2843 88.0301Z"/></symbol>
+  <symbol id="claude" viewBox="9.8 9.8 80.4 80.4"><path d="M25.7146 63.2153L41.4393 54.3917L41.7025 53.6226L41.4393 53.1976H40.6705L38.0394 53.0359L29.054 52.7929L21.2624 52.4691L13.7134 52.0644L11.8111 51.6594L10.0303 49.3118L10.2123 48.138L11.8111 47.0657L14.0981 47.2681L19.1574 47.6119L26.7467 48.138L32.2516 48.4618L40.4073 49.3118H41.7025L41.8846 48.7857L41.4393 48.4618L41.0955 48.138L33.243 42.8155L24.7432 37.1894L20.2909 33.9513L17.8824 32.3119L16.6684 30.774L16.1422 27.4147L18.328 25.0062L21.2624 25.2088L22.0112 25.4112L24.9861 27.6979L31.3407 32.616L39.6381 38.7273L40.8525 39.7391L41.3381 39.395L41.399 39.1523L40.8525 38.2415L36.3394 30.0858L31.5227 21.7883L29.3775 18.3478L28.811 16.2837C28.6087 15.4334 28.4669 14.7252 28.4669 13.8549L30.9563 10.4753L32.3321 10.0303L35.6515 10.4756L37.0479 11.6897L39.112 16.4052L42.4513 23.8327L47.6321 33.9313L49.15 36.9265L49.9594 39.6991L50.2632 40.5491H50.7894V40.0632L51.2141 34.3766L52.0035 27.3944L52.7726 18.4087L53.0358 15.8793L54.2905 12.8435L56.7795 11.2041L58.7224 12.135L60.3212 14.422L60.0986 15.899L59.1474 22.0718L57.2857 31.7458L56.0713 38.2218H56.7795L57.5892 37.4121L60.8677 33.061L66.3723 26.18L68.801 23.448L71.6342 20.4325L73.4556 18.9957H76.8962L79.4255 22.7601L78.2926 26.6456L74.7509 31.1384L71.8163 34.943L67.607 40.6097L64.9758 45.1431L65.2188 45.5072L65.8464 45.4466L75.358 43.4228L80.4984 42.4917L86.6304 41.4393L89.4033 42.7346L89.7065 44.0502L88.6135 46.7419L82.0566 48.3607L74.3662 49.8989L62.9118 52.6109L62.77 52.7121L62.9321 52.9144L68.0925 53.4L70.2987 53.5214H75.7021L85.7601 54.2702L88.3912 56.0108L89.9697 58.1358L89.7065 59.7545L85.6589 61.8189L80.1949 60.5236L67.4452 57.4881L63.0735 56.3952H62.4665V56.7596L66.1093 60.3213L72.7877 66.3523L81.1461 74.1236L81.5707 76.0462L80.4984 77.5638L79.3649 77.4021L72.0186 71.8772L69.1854 69.3879L62.77 63.9844H62.3453V64.5509L63.8223 66.7164L71.6342 78.4544L72.0389 82.0567L71.4725 83.2308L69.4487 83.939L67.2222 83.534L62.6485 77.1189L57.9333 69.8937L54.1284 63.4177L53.6631 63.6809L51.4167 87.8651L50.3644 89.0995L47.9356 90.0303L45.9121 88.4924L44.8392 86.0031L45.9118 81.0852L47.2071 74.6701L48.2594 69.5699L49.2106 63.2356L49.7773 61.131L49.7367 60.9892L49.2715 61.0498L44.4954 67.607L37.23 77.4224L31.4825 83.5746L30.1063 84.1211L27.7181 82.8864L27.9408 80.6805L29.2763 78.7177L37.2297 68.5988L42.026 62.3248L45.1227 58.7025L45.1024 58.176H44.9204L23.7917 71.8975L20.0274 72.3831L18.4083 70.8655L18.6106 68.3761L19.3798 67.5664L25.7343 63.195L25.7146 63.2153Z"/></symbol>
+  <symbol id="codex" viewBox="9.8 9.8 80.4 80.4"><path d="M83.7733 42.8087C84.6678 40.1149 84.9771 37.2613 84.6807 34.4385C84.3843 31.6156 83.489 28.8885 82.0544 26.4394C77.6908 18.8436 68.9203 14.9365 60.3548 16.7725C57.9831 14.1344 54.9591 12.1668 51.5864 11.0673C48.2137 9.96772 44.611 9.77498 41.1402 10.5084C37.6694 11.2418 34.4527 12.8755 31.8132 15.2455C29.1736 17.6155 27.204 20.6383 26.1024 24.0103C23.3212 24.5806 20.6938 25.738 18.3958 27.405C16.0977 29.0721 14.1819 31.2104 12.7765 33.6772C8.36538 41.2609 9.3669 50.8267 15.2527 57.3327C14.3549 60.0251 14.0424 62.8782 14.3361 65.7012C14.6298 68.5241 15.523 71.2518 16.9558 73.7017C21.325 81.3002 30.1011 85.207 38.6712 83.3686C40.5554 85.4904 42.8707 87.1858 45.4623 88.3416C48.0539 89.4975 50.8622 90.0871 53.6999 90.0713C62.4793 90.079 70.2575 84.4114 72.9393 76.0515C75.7201 75.4802 78.347 74.3225 80.6449 72.6555C82.9427 70.9886 84.8587 68.8507 86.2649 66.3846C90.6227 58.8145 89.6172 49.3005 83.7733 42.8087ZM53.6999 84.8356C50.1955 84.8411 46.801 83.6129 44.1116 81.3661L44.5848 81.098L60.5123 71.9043C60.9087 71.6718 61.2379 71.3402 61.4674 70.942C61.6969 70.5439 61.8189 70.0929 61.8215 69.6333V47.1769L68.5553 51.072C68.6225 51.1063 68.6694 51.1707 68.6814 51.2456V69.854C68.6641 78.1208 61.9667 84.8183 53.6999 84.8356ZM21.4977 71.0843C19.7402 68.0497 19.1092 64.4925 19.7156 61.0386L20.1885 61.3225L36.1321 70.5165C36.5266 70.748 36.9757 70.87 37.4331 70.87C37.8905 70.87 38.3396 70.748 38.7341 70.5165L58.21 59.2883V67.0628C58.2081 67.1031 58.1973 67.1424 58.1782 67.1779C58.1591 67.2134 58.1322 67.2441 58.0996 67.2678L41.9671 76.5722C34.798 80.7022 25.6388 78.2463 21.4977 71.0843ZM17.3026 36.3898C19.0723 33.3357 21.8655 31.0062 25.1878 29.8138V48.7376C25.1818 49.1949 25.2986 49.6453 25.5261 50.042C25.7535 50.4387 26.0833 50.7671 26.4809 50.9928L45.8622 62.1739L39.1283 66.069C39.0919 66.0883 39.0513 66.0984 39.0101 66.0984C38.9689 66.0984 38.9283 66.0883 38.8919 66.069L22.7908 56.7809C15.6359 52.6337 13.1822 43.4816 17.3026 36.3112V36.3898ZM72.624 49.2426L53.1792 37.9512L59.8976 34.0718C59.9341 34.0524 59.9747 34.0423 60.016 34.0423C60.0573 34.0423 60.0979 34.0524 60.1344 34.0718L76.2355 43.3761C78.6973 44.7966 80.7043 46.8882 82.0221 49.4065C83.3398 51.9249 83.914 54.7661 83.6775 57.5985C83.4411 60.431 82.4038 63.1377 80.6867 65.4027C78.9696 67.6677 76.6436 69.3975 73.9803 70.3901V51.466C73.9663 51.0096 73.834 50.5647 73.5962 50.1749C73.3584 49.7851 73.0234 49.4638 72.624 49.2426ZM79.3261 39.1657L78.8529 38.8815L62.9411 29.6089C62.5442 29.376 62.0924 29.2532 61.6322 29.2532C61.172 29.2532 60.7202 29.376 60.3233 29.6089L40.8629 40.8374V33.0628C40.8587 33.0233 40.8654 32.9834 40.882 32.9473C40.8987 32.9113 40.9248 32.8803 40.9575 32.8579L57.0586 23.5692C59.5263 22.1476 62.3478 21.458 65.193 21.5811C68.0382 21.7042 70.7896 22.6348 73.1253 24.2642C75.461 25.8936 77.2845 28.1543 78.3825 30.782C79.4806 33.4097 79.8077 36.2957 79.3257 39.1025V39.1657H79.3261ZM37.1888 52.9484L30.455 49.069C30.4213 49.0487 30.3925 49.0212 30.3707 48.9884C30.3488 48.9557 30.3345 48.9186 30.3286 48.8797V30.3188C30.3323 27.4714 31.1466 24.6839 32.6761 22.2822C34.2057 19.8805 36.3874 17.9639 38.9661 16.7564C41.5448 15.549 44.4139 15.1005 47.2381 15.4636C50.0622 15.8267 52.7247 16.9862 54.9141 18.8067L54.4409 19.0748L38.5134 28.2686C38.117 28.5011 37.7879 28.8327 37.5584 29.2308C37.329 29.629 37.207 30.0799 37.2045 30.5395L37.1888 52.9487V52.9484ZM40.8472 45.0632L49.5209 40.0643L58.21 45.0635V55.0615L49.5523 60.0608L40.8632 55.0615L40.8472 45.0632Z"/></symbol>
+  <symbol id="wifi" viewBox="0 0 18 14"><path d="M9 11.1a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9zm-3.4-2.4a4.9 4.9 0 0 1 6.8 0 .75.75 0 0 1-1.06 1.06 3.4 3.4 0 0 0-4.68 0A.75.75 0 0 1 5.6 8.7zm-2.55-2.55a8.5 8.5 0 0 1 11.9 0 .75.75 0 1 1-1.06 1.06 7 7 0 0 0-9.78 0 .75.75 0 0 1-1.06-1.06zM.5 3.6a12.1 12.1 0 0 1 17 0 .75.75 0 1 1-1.06 1.06 10.6 10.6 0 0 0-14.88 0A.75.75 0 0 1 .5 3.6z"/></symbol>
+  <symbol id="cc" viewBox="0 0 18 16"><rect x="1" y="1.5" width="16" height="5.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.35"/><circle cx="13.4" cy="4.1" r="1.8" fill="currentColor"/><rect x="1" y="9.3" width="16" height="5.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.35"/><circle cx="4.6" cy="11.9" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 .8c.5 5.7 3 8.5 9.2 9.2-6.2.7-8.7 3.5-9.2 9.2-.5-5.7-3-8.5-9.2-9.2C7 9.3 9.5 6.5 10 .8z"/></symbol>
+<symbol id="cube" viewBox="172 130 680 744"><path d="M 241.43 331.78 A 24.00 24.00 0 0 1 241.43 290.22 L 495.00 143.81 A 34.00 34.00 0 0 1 529.00 143.81 L 782.57 290.22 A 24.00 24.00 0 0 1 782.57 331.78 L 694.21 382.80 A 18.00 18.00 0 0 1 676.21 382.80 L 523.00 294.35 A 22.00 22.00 0 0 0 501.00 294.35 L 347.79 382.80 A 18.00 18.00 0 0 1 329.79 382.80 Z" /><path d="M 491.22 836.43 A 24.00 24.00 0 0 1 455.22 857.22 L 201.64 710.81 A 34.00 34.00 0 0 1 184.64 681.37 L 184.64 388.57 A 24.00 24.00 0 0 1 220.64 367.78 L 309.01 418.80 A 18.00 18.00 0 0 1 318.01 434.39 L 318.01 611.30 A 22.00 22.00 0 0 0 329.01 630.35 L 482.22 718.80 A 18.00 18.00 0 0 1 491.22 734.39 Z" /><path d="M 803.36 367.78 A 24.00 24.00 0 0 1 839.36 388.57 L 839.36 681.37 A 34.00 34.00 0 0 1 822.36 710.81 L 568.78 857.22 A 24.00 24.00 0 0 1 532.78 836.43 L 532.78 734.39 A 18.00 18.00 0 0 1 541.78 718.80 L 694.99 630.35 A 22.00 22.00 0 0 0 705.99 611.30 L 705.99 434.39 A 18.00 18.00 0 0 1 714.99 418.80 Z" /><path d="M512 345l145 83v168l-145 83-145-83V428z"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
+<a class="skip" href="#demo">Skip to demo</a>
+<header id="top">
+  <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Espresso</a>
+  <nav aria-label="Main">
+    <a href="#awake">Keep Awake</a>
+    <a href="#iphone">iPhone</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#get" class="availability">Download <span aria-hidden="true">↘</span></a>
+  </nav>
+</header>
+<main>
+  <section id="demo" aria-label="Espresso demo" tabindex="-1">
+    <div class="copy">
+      <h1>Know <br>what’s left<span>.</span></h1>
+      <p>Track Claude, Codex and Antigravity limits across accounts in your Mac menu bar.</p>
+    </div>
+
+    <div class="dial">
+      <canvas width="1600" height="1600" aria-hidden="true"></canvas>
+      <div class="mac" role="group" aria-label="Mac menu bar preview with fictional accounts">
+        <div class="bar">
+          <button id="cube-button" aria-label="Keep Awake menu" aria-controls="mini" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#cube"/></svg></button>
+          <button id="status" aria-expanded="true" aria-controls="panel" disabled aria-label="Espresso, 64% left">
+            <svg class="icon" id="combined" aria-hidden="true" hidden><use href="#cube"/></svg>
+            <svg class="ring" viewBox="0 0 15 15" aria-hidden="true">
+              <circle cx="7.5" cy="7.5" r="5.4"/>
+              <circle cx="7.5" cy="7.5" r="5.4" pathLength="100" stroke-dasharray="64 100"/>
+            </svg>
+            <span>64%</span>
+          </button>
+          <svg class="icon" aria-hidden="true"><use href="#wifi"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#cc"/></svg>
+          <span id="clock">Fri 9:41</span>
+        </div>
+
+        <div id="panel">
+          <div class="heading" hidden>
+            <button id="back" aria-label="Back to main panel"><span aria-hidden="true">‹</span> <b></b></button>
+            <div class="models" role="group" aria-label="Compare accounts by model" hidden>
+              <button aria-label="Gemini" title="Gemini"><svg class="icon" aria-hidden="true"><use href="#sparkle"/></svg></button>
+              <button aria-label="Claude and GPT" title="Claude and GPT">
+                <svg class="icon" aria-hidden="true"><use href="#claude"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#codex"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="rows">
+            <button class="row" disabled aria-label="Antigravity, Studio, Gemini. 5-Hour 100% left, resets in 5 hours. Weekly 54% left, resets in 3 days.">
+              <svg class="icon" aria-hidden="true"><use href="#antigravity"/></svg>
+              <span class="alias">Studio<small>Gemini</small></span>
+              <span class="limit"><em>5-Hour</em><b>100%</b><i style="--level:100%"></i><small>5h</small></span>
+              <span class="limit"><em>Weekly</em><b>54%</b><i style="--level:54%"></i><small>3d</small></span>
+            </button>
+            <button class="row" disabled aria-label="Claude, Personal. 5-Hour 64% left, resets in 26 minutes. Weekly 88% left, resets in 1 day.">
+              <svg class="icon" aria-hidden="true"><use href="#claude"/></svg>
+              <span class="alias">Personal</span>
+              <span class="limit"><em>5-Hour</em><b>64%</b><i style="--level:64%"></i><small>26m</small></span>
+              <span class="limit"><em>Weekly</em><b>88%</b><i style="--level:88%"></i><small>1d</small></span>
+            </button>
+            <button class="row" disabled aria-label="Codex, Work. 5-Hour 76% left, resets in 1 hour 55 minutes. Weekly 70% left, resets in 4 days.">
+              <svg class="icon" aria-hidden="true"><use href="#codex"/></svg>
+              <span class="alias">Work</span>
+              <span class="limit"><em>5-Hour</em><b>76%</b><i style="--level:76%"></i><small>1h 55m</small></span>
+              <span class="limit"><em>Weekly</em><b>70%</b><i style="--level:70%"></i><small>4d</small></span>
+            </button>
+          </div>
+          <hr>
+          <button class="cmd" data-awake aria-haspopup="dialog" disabled>Keep Awake… <span aria-hidden="true">⌘K</span></button>
+          <button class="cmd" data-settings disabled>Settings… <span aria-hidden="true">⌘,</span></button>
+          <button class="cmd" data-quit disabled>Quit <span aria-hidden="true">⌘Q</span></button>
+        </div>
+        <div id="context" role="group" aria-label="Espresso menu bar options" hidden>
+          <label><input id="awake-quick" type="checkbox">Keep Awake</label>
+          <button class="cmd" data-awake aria-haspopup="dialog">Open Keep Awake… <span aria-hidden="true">⌘K</span></button>
+          <hr>
+          <label><input id="show" type="checkbox" checked>Show Percentage</label>
+          <label>Menu Bar Shows <select id="shows"></select></label>
+          <details id="windows"><summary>Menu Bar Limits</summary></details>
+          <hr>
+          <button class="cmd" data-settings>Settings… <span aria-hidden="true">⌘,</span></button>
+          <button class="cmd" data-quit>Quit <span aria-hidden="true">⌘Q</span></button>
+        </div>
+        <div id="mini" hidden>
+          <label class="power"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>
+            <span>Keep Awake<small></small></span><input type="checkbox" class="switch" role="switch">
+          </label>
+          <div class="mini-row">
+            <button id="expand" aria-expanded="false" aria-controls="mini-dial">Timer<small></small></button>
+            <button data-add>+ 30 min</button>
+          </div>
+          <div id="mini-dial" hidden></div>
+          <hr>
+          <button class="cmd" data-awake aria-haspopup="dialog">Open Keep Awake… <span aria-hidden="true">⌘K</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat" role="group" aria-label="Scripted chat demo">
+      <div id="thread" role="log" aria-label="Messages" tabindex="0">
+        <div class="user">How long do I cook a chicken?</div>
+        <div class="reply">How much does it weigh?</div>
+        <div class="user">He won’t stand on the scale.</div>
+        <div class="reply">Is the chicken alive?</div>
+      </div>
+      <button id="send" hidden>
+        <b>His name is Kevin.</b>
+        <small><span>Claude · Personal</span> <em>Demo</em></small>
+        <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></i>
+      </button>
+      <span class="sr" role="status"></span>
+    </div>
+  </section>
+
+  <section id="awake" aria-labelledby="awake-title">
+    <div class="awake-copy">
+      <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Keep Awake <span>Mac preview</span></div>
+      <h2 id="awake-title">Let it run<span>.</span></h2>
+      <p>Step away mid-build. Keep your Mac awake for up to four hours, or until you switch it off.</p>
+    </div>
+    <div class="stage">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div id="timer-home">
+        <div id="timer" role="group" aria-label="Keep Awake timer preview">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="timer-card">
+            <label class="power"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>
+              <span>Keep Awake<small>On until 11:11</small></span><input type="checkbox" class="switch" role="switch" checked disabled>
+            </label>
+            <label id="lid-row" class="system-option">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-1 1-1h14q1 0 1 1v11M1 18h22l-2 2H3Z"/></svg>
+              <span>Run with lid closed<small>Sleeps when you close it</small></span>
+              <input id="lid" class="switch" type="checkbox" role="switch">
+            </label>
+            <div id="dial-home">
+              <div id="timer-controls">
+                <div id="arc" role="slider" aria-label="Keep Awake duration in minutes" aria-disabled="true" aria-valuemin="0" aria-valuemax="240" aria-valuenow="90" aria-valuetext="1 hour 30 minutes">
+                  <svg viewBox="0 0 314 160" aria-hidden="true">
+                    <path class="rail" d="M25 146a132 132 0 0 1 264 0"/>
+                    <path class="fill" d="M25 146a132 132 0 0 1 264 0" pathLength="240" stroke-dasharray="90 240"/>
+                    <g id="ticks"></g>
+                    <circle id="knob" cx="25" cy="146" r="10" transform="rotate(67.5 157 146)"/>
+                  </svg>
+                  <div class="readout" aria-hidden="true">
+                    <b>1<small>h</small> 30<small>m</small></b>
+                    <svg class="infinity" viewBox="0 0 100 48" hidden>
+                      <path id="loop" d="M50 24C30 -4 5 0 5 24s25 28 45 0 45 -28 45 0-25 28-45 0Z"/>
+                      <use href="#loop"/>
+                    </svg>
+                    <span>Time remaining</span>
+                  </div>
+                </div>
+                <div class="presets">
+                  <button data-add disabled>+ 30 min</button>
+                  <button id="endless" aria-pressed="false" disabled><span aria-hidden="true">∞</span>No Time Limit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="system-tiles">
+            <label class="system-option">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 8a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2m-1 0a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M8 14l8-5"/></svg>
+              <input id="hotspot" class="switch" type="checkbox" role="switch">
+              <span>iPhone hotspot<small>When Wi-Fi drops</small></span>
+            </label>
+            <label class="system-option">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M8 1v3m4-3v3m4-3v3M8 20v3m4-3v3m4-3v3M1 8h3m-3 4h3m-3 4h3M20 8h3m-3 4h3m-3 4h3"/></svg>
+              <input id="gpu" class="switch" type="checkbox" role="switch">
+              <span>Extra GPU memory<small id="memory">16 GB for local models</small></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Preview only. The timer follows the demo clock and won’t affect your device.</p>
+  </section>
+
+  <section id="iphone">
+    <div>
+      <h2>One glance<br>on the go.</h2>
+      <p>See your selected accounts together in the iPhone Overview widget. Pin one to your Lock Screen.</p>
+    </div>
+    <div class="detail">
+      <img src="iphone-home.jpg" alt="Espresso Overview widget showing 5-Hour and Weekly limits for three sample accounts" width="680" height="316" loading="lazy">
+    </div>
+  </section>
+  <section class="end" aria-label="Privacy and download">
+    <div id="privacy">
+      <h2>Private by design.</h2>
+      <p>Espresso checks usage on your Mac. Account aliases, limits and reset times sync to your iPhone through your private iCloud database. Sign-in tokens stay out of that sync.</p>
+    </div>
+    <div id="get">
+      <h2 class="sr">Download</h2>
+      <!-- Public destinations are configured independently in main.js. -->
+      <a id="mac-download" role="link" aria-disabled="true">
+        <span>Espresso for Mac<small>macOS 26+ · Apple silicon and Intel</small></span>
+        <b>Unavailable</b>
+      </a>
+      <a id="phone-download" role="link" aria-disabled="true">
+        <span>Espresso for iPhone<small>iOS 26+ · TestFlight</small></span>
+        <b>Unavailable</b>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Espresso</a>
+  <small>Simulated chats and usage</small>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog id="settings" aria-label="Espresso Settings" aria-describedby="preview">
+  <form method="dialog"><button class="close" aria-label="Close settings">×</button></form>
+  <div class="tabs">
+    <button aria-pressed="true" aria-controls="general">
+      <svg class="icon" aria-hidden="true"><use href="#ic-gear"/></svg>General
+    </button>
+    <button aria-pressed="false" aria-controls="accounts">
+      <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="8" cy="8" r="3.3"/><circle cx="17" cy="8" r="2.8"/>
+        <path d="M1 20a7 6 0 0 1 14 0ZM15 14Q23 13 23 20H17"/>
+      </svg>Accounts
+    </button>
+  </div>
+  <form id="general" autocomplete="off">
+    <div class="group">
+      <label>Open at Login<input type="checkbox" role="switch"></label>
+      <label>Show percentage in menu bar<input type="checkbox" role="switch" checked id="percent"></label>
+      <label><span>Show Keep Awake in menu bar<small>Adds an icon with its own panel. Option-click it to turn Keep Awake on or off.</small></span><input type="checkbox" role="switch" id="separate"></label>
+      <label>Text size<select id="size"><option>Default</option><option>Large</option></select></label>
+      <label>Menu bar shows<select id="source">
+        <option>Automatic</option><option>Antigravity</option><option>Claude</option><option>Codex</option>
+      </select></label>
+      <label>Warn me below<select id="warning"><option>20%</option><option selected>30%</option><option>40%</option></select></label>
+    </div>
+    <div class="group">
+      <label>Check Claude Code and Antigravity<input type="checkbox" role="switch" checked></label>
+      <small>Reads your account email and limits about every five minutes. Never reads chats, project files, or passwords.</small>
+      <details>
+        <summary>See What It Runs</summary>
+        <b>Claude Code</b>
+        <code>claude auth status<br>claude -p /usage<br>claude auth login<br>claude auth logout</code>
+        <b>Antigravity</b>
+        <code>agy login --status<br>agy usage<br>agy login</code>
+        <b>Codex</b><code>codex app-server</code>
+      </details>
+    </div>
+    <div class="group">
+      <div>Reset Espresso<button type="button" id="clear">Reset Data…</button></div>
+      <small>Clear connected accounts and saved preferences.</small>
+      <div id="confirm" hidden>
+        Reset the demo?<button type="button" id="cancel">Cancel</button><button type="reset">Reset</button>
+      </div>
+    </div>
+  </form>
+  <div id="accounts" hidden>
+    <button disabled>Check for Existing Accounts…</button>
+  </div>
+  <small id="preview">Preview only. Changes affect this demo. Device and sign-in actions are simulated.</small>
+</dialog>
+<dialog id="awake-dialog" aria-label="Keep Awake" aria-describedby="awake-note">
+  <form method="dialog"><button class="close" aria-label="Close Keep Awake">×</button></form>
+  <div id="timer-modal"></div>
+  <p id="awake-note" class="note">Simulated Mac · No device settings change</p>
+</dialog>
+</body>
+</html>
