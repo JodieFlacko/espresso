@@ -28,6 +28,7 @@ const thread = $('#thread');
 const send = $('#send');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = $('canvas');
+const level = $('.level b');
 const ctx = canvas.getContext('2d');
 
 // Fictional, independent readings. No provider requests or local storage.
@@ -349,6 +350,8 @@ function update() {
   converse(r);
   updatePanel();
   setDial(r.short ?? 0);
+  text($('.level span'), r.short === null ? 'Updating…' :
+    r.short ? 'left · resets in ' + countdown(r.minutes) : 'Resets at ' + resetTime());
 }
 
 function announce() {
@@ -445,17 +448,21 @@ canvas.onlostpointercapture = () => { dragging = false; announce(); };
 let lastValue;
 let destination;
 let motion;
+// The ring fills once on arrival, then follows the session.
+let intro = !reduced.matches;
 function setDial(value) {
   if (value === destination) return;
   destination = value;
   cancelAnimationFrame(motion);
-  const from = lastValue;
+  const from = intro ? 0 : lastValue;
+  const length = intro ? 1500 : Math.abs(value - from) > 40 ? 360 : 180;
   if (from === undefined || !ctx || dragging || reduced.matches || Math.abs(value - from) <= 2) {
     draw(value);
     return;
   }
-  const start = performance.now();
-  const length = Math.abs(value - from) > 40 ? 360 : 180;
+  draw(from);
+  const start = performance.now() + (intro ? 150 : 0);
+  intro = false;
   function advance(now) {
     const t = Math.max(0, Math.min(1, (now - start) / length));
     draw(Math.round(value + (from - value) * (1 - t) ** 3));
@@ -469,6 +476,7 @@ wide.onchange = () => { lastValue = destination = undefined; update(); };
 function draw(n) {
   if (lastValue === n) return;
   lastValue = n;
+  text(level, String(n));
   if (!ctx) {
     $('.dial').style.setProperty('--capacity', n + '%');
     return;
@@ -700,4 +708,17 @@ send.hidden = false;
 // Stay on the newest message when the thread changes height.
 if ('ResizeObserver' in window) {
   new ResizeObserver(() => { thread.scrollTop = thread.scrollHeight; }).observe(thread);
+}
+
+// Later sections rise into place the first time they scroll into view.
+if ('IntersectionObserver' in window && !reduced.matches) {
+  const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('shown');
+    reveal.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.awake-copy, .stage, #awake .note, #iphone > div, #privacy, #get').forEach(el => {
+    el.classList.add('reveal');
+    reveal.observe(el);
+  });
 }
