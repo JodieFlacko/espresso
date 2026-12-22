@@ -59,7 +59,7 @@ function setupAwake() {
     text($('#lid-row small'), !lid.checked ? 'Sleeps when you close it' : infinite ?
       'Keeps going when you close it' : 'Keeps going until ' + timeOfDay(until).split(' ')[1]);
     // The sample Mac uses a 24 GB unified memory configuration.
-    text($('#memory'), (gpu.checked ? 20 : 16) + ' GB for local models');
+    text($('#memory'), (gpu.checked ? 20 : 18) + ' GB for local models');
     switches.forEach(input => {
       input.checked = on;
       text(input.closest('label').querySelector('small'), status);
