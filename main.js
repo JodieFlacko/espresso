@@ -3,20 +3,6 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
-// The Mac link follows the newest GitHub release, so attach each DMG as Espresso.dmg.
-const downloads = {
-  mac: 'https://github.com/JodieFlacko/espresso/releases/latest/download/Espresso.dmg',
-  iphone: 'https://testflight.apple.com/join/pEN3HvB5'
-};
-function configureDownload(link, url, label) {
-  if (!url) return;
-  link.href = url;
-  link.removeAttribute('aria-disabled');
-  link.querySelector('b').textContent = label;
-}
-configureDownload($('#mac-download'), downloads.mac, 'Download ↓');
-configureDownload($('#phone-download'), downloads.iphone, 'Join TestFlight ↗');
-
 const providers = ['Antigravity', 'Claude', 'Codex'];
 const models = ['Gemini', 'Claude and GPT'];
 const panel = $('#panel');
@@ -75,6 +61,16 @@ function elapsed() {
 function spend(fraction) {
   // Earlier prompts cost a little more than later ones.
   return fraction * (1.32 - .32 * fraction);
+}
+
+function exactShort(index) {
+  const base = accounts[index];
+  const mins = base.minutes - elapsed();
+  if (mins <= 0) return index === target && progress < refreshed ? null : 100;
+  if (index !== target) return base.short;
+  const fraction = Math.min(progress / exhausted, 1);
+  const spent = base.short ? spend(fraction) : 0;
+  return Math.max(fraction < 1 && base.short ? 0.01 : 0, base.short * (1 - spent));
 }
 
 function reading(index) {
@@ -345,13 +341,35 @@ function converse(r) {
   send.setAttribute('aria-label', frame ? 'Skip ahead' : spent ? prompt : 'Send: ' + prompt);
 }
 
-function update() {
+let lastConverseKey = '';
+let lastPanelKey = '';
+
+function update(animating = false) {
   const r = reading(target);
-  converse(r);
-  updatePanel();
-  setDial(r.short ?? 0);
-  text($('.level span'), r.short === null ? 'Updating…' :
-    r.short ? 'left · resets in ' + countdown(r.minutes) : 'Resets at ' + resetTime());
+  const raw = exactShort(target) ?? 0;
+
+  const cKey = [target, line, sent(), !r.short, progress >= refreshed, !!frame].join('/');
+  if (!animating || cKey !== lastConverseKey) {
+    lastConverseKey = cKey;
+    converse(r);
+  }
+
+  const pKey = [target, offset, elapsed(), r.short, r.weekly, progress > 0, progress >= refreshed].join('/');
+  if (!animating || pKey !== lastPanelKey) {
+    lastPanelKey = pKey;
+    updatePanel();
+    text($('.level span'), r.short === null ? 'Updating…' :
+      r.short ? 'left · resets in ' + countdown(r.minutes) : 'Resets at ' + resetTime());
+  }
+
+  if (animating && !intro && Math.abs(raw - (lastValue ?? raw)) <= 40) {
+    cancelAnimationFrame(motion);
+    motion = 0;
+    destination = raw;
+    draw(raw);
+  } else {
+    setDial(raw);
+  }
 }
 
 function announce() {
@@ -379,15 +397,16 @@ function glide(to, length) {
   const start = performance.now();
   goal = to;
   function tick(now) {
+    if (reduced.matches) return settle();
     const t = Math.max(0, (now - start) / length);
     if (t >= 1) return settle();
     progress = from + (to - from) * t * t * (3 - 2 * t);
     frame = requestAnimationFrame(tick);
-    update();
+    update(true);
   }
   frame = requestAnimationFrame(tick);
   if (reduced.matches) settle();
-  else update();
+  else update(false);
 }
 
 function followTarget() {
@@ -447,16 +466,19 @@ canvas.onlostpointercapture = () => { dragging = false; announce(); };
 
 let lastValue;
 let destination;
-let motion;
+let motion = 0;
+let demoInView = true;
 // The ring fills once on arrival, then follows the session.
 let intro = !reduced.matches;
 function setDial(value) {
-  if (value === destination) return;
+  if (destination !== undefined && Math.abs(value - destination) < 0.0005) return;
   destination = value;
   cancelAnimationFrame(motion);
+  motion = 0;
   const from = intro ? 0 : lastValue;
   const length = intro ? 1500 : Math.abs(value - from) > 40 ? 360 : 180;
-  if (from === undefined || !ctx || dragging || reduced.matches || Math.abs(value - from) <= 2) {
+  if (from === undefined || !ctx || dragging || reduced.matches || !demoInView || Math.abs(value - from) <= 0.5) {
+    intro = false;
     draw(value);
     return;
   }
@@ -464,75 +486,194 @@ function setDial(value) {
   const start = performance.now() + (intro ? 150 : 0);
   intro = false;
   function advance(now) {
+    if (document.hidden || !demoInView || reduced.matches) {
+      motion = 0;
+      draw(value);
+      return;
+    }
     const t = Math.max(0, Math.min(1, (now - start) / length));
-    draw(Math.round(value + (from - value) * (1 - t) ** 3));
+    draw(value + (from - value) * (1 - t) ** 3);
     if (t < 1) motion = requestAnimationFrame(advance);
+    else motion = 0;
   }
   motion = requestAnimationFrame(advance);
 }
-const wide = matchMedia('(min-width: 1150px) and (min-height: 870px)');
-wide.onchange = () => { lastValue = destination = undefined; update(); };
 
-function draw(n) {
-  if (lastValue === n) return;
-  lastValue = n;
-  text(level, String(n));
-  if (!ctx) {
-    $('.dial').style.setProperty('--capacity', n + '%');
-    return;
-  }
-  const turn = Math.PI * 2;
-  ctx.setTransform(2, 0, 0, 2, 800, 800);
-  ctx.clearRect(-400, -400, 800, 800);
-  // Two vanes per percentage point. The three lobes echo the prism faces.
+const wide = matchMedia('(min-width: 1150px) and (min-height: 870px)');
+const turn = Math.PI * 2;
+let ringVanes = null;
+let ringOnLayer = null;
+let ringOffLayer = null;
+let ringWideState = null;
+
+function buildVanes() {
+  if (ringVanes) return;
+  ringVanes = [];
   for (let i = 0; i < 200; i++) {
     const a = turn * i / 200;
-    const on = i < n * 2;
     const twist = Math.sin(3 * a + .4);
     const x = 34 * twist;
     const y = -361 + 11 * twist;
-    ctx.save();
-    ctx.rotate(a);
-    const g = ctx.createLinearGradient(0, -267, x, y);
-    g.addColorStop(0, on ? '#457203' : '#1f2224');
-    g.addColorStop(.52, on ? '#9ae521' : '#484c50');
-    g.addColorStop(1, on ? '#d4ff79' : '#85898e');
-    ctx.globalAlpha = on ? 1 : .8 + .2 * Math.cos(a * 2 + .5);
-    ctx.beginPath();
-    ctx.moveTo(-2, -268);
-    ctx.lineTo(x - 3.6, y);
-    ctx.lineTo(x + 3.6, y);
-    ctx.lineTo(2, -268);
-    ctx.closePath();
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.strokeStyle = on ? '#eeffad' : '#a3a9ac';
-    ctx.lineWidth = .85;
-    ctx.beginPath();
-    ctx.moveTo(-2, -268);
-    ctx.lineTo(x - 3.6, y);
-    ctx.lineTo(x + 3.6, y);
-    ctx.stroke();
-    ctx.restore();
+    const fillPath = new Path2D();
+    fillPath.moveTo(-2, -268);
+    fillPath.lineTo(x - 3.6, y);
+    fillPath.lineTo(x + 3.6, y);
+    fillPath.lineTo(2, -268);
+    fillPath.closePath();
+    const strokePath = new Path2D();
+    strokePath.moveTo(-2, -268);
+    strokePath.lineTo(x - 3.6, y);
+    strokePath.lineTo(x + 3.6, y);
+    const onGrad = ctx.createLinearGradient(0, -267, x, y);
+    onGrad.addColorStop(0, '#457203');
+    onGrad.addColorStop(.52, '#9ae521');
+    onGrad.addColorStop(1, '#d4ff79');
+    const offGrad = ctx.createLinearGradient(0, -267, x, y);
+    offGrad.addColorStop(0, '#1f2224');
+    offGrad.addColorStop(.52, '#484c50');
+    offGrad.addColorStop(1, '#85898e');
+    ringVanes.push({
+      a,
+      fillPath,
+      strokePath,
+      onGrad,
+      offGrad,
+      offAlpha: .8 + .2 * Math.cos(a * 2 + .5)
+    });
   }
-  for (let i = 0; i < 100; i++) {
-    const a = turn * i / 100;
-    ctx.save();
-    ctx.rotate(a);
-    ctx.fillStyle = i % 5 ? '#5c5f60' : '#ddd';
-    ctx.fillRect(-.65, -253, 1.3, i % 5 ? 4 : 9);
-    if (i % 25 === 0 && wide.matches) {
-      ctx.translate(0, -223);
-      ctx.rotate(-a);
-      ctx.font = '15px Menlo, monospace';
-      ctx.fillStyle = '#babdbd';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(i || '100', 0, 0);
+}
+
+function paintVane(c, v, on, alpha = 1) {
+  c.save();
+  c.rotate(v.a);
+  c.globalAlpha = on ? alpha : v.offAlpha * alpha;
+  c.fillStyle = on ? v.onGrad : v.offGrad;
+  c.fill(v.fillPath);
+  c.strokeStyle = on ? '#eeffad' : '#a3a9ac';
+  c.lineWidth = .85;
+  c.stroke(v.strokePath);
+  c.restore();
+}
+
+function ensureRingCache() {
+  buildVanes();
+  if (!ringOnLayer) {
+    ringOnLayer = document.createElement('canvas');
+    ringOnLayer.width = canvas.width;
+    ringOnLayer.height = canvas.height;
+    const oc = ringOnLayer.getContext('2d');
+    oc.setTransform(2, 0, 0, 2, 800, 800);
+    for (let i = 0; i < 200; i++) paintVane(oc, ringVanes[i], true, 1);
+  }
+  const isWide = wide.matches;
+  if (!ringOffLayer || ringWideState !== isWide) {
+    ringWideState = isWide;
+    if (!ringOffLayer) {
+      ringOffLayer = document.createElement('canvas');
+      ringOffLayer.width = canvas.width;
+      ringOffLayer.height = canvas.height;
     }
+    const oc = ringOffLayer.getContext('2d');
+    oc.setTransform(1, 0, 0, 1, 0, 0);
+    oc.clearRect(0, 0, ringOffLayer.width, ringOffLayer.height);
+    oc.setTransform(2, 0, 0, 2, 800, 800);
+    for (let i = 0; i < 200; i++) paintVane(oc, ringVanes[i], false, 1);
+    for (let i = 0; i < 100; i++) {
+      const a = turn * i / 100;
+      oc.save();
+      oc.rotate(a);
+      oc.fillStyle = i % 5 ? '#5c5f60' : '#ddd';
+      oc.fillRect(-.65, -253, 1.3, i % 5 ? 4 : 9);
+      if (i % 25 === 0 && isWide) {
+        oc.translate(0, -223);
+        oc.rotate(-a);
+        oc.font = '15px Menlo, monospace';
+        oc.fillStyle = '#babdbd';
+        oc.textAlign = 'center';
+        oc.textBaseline = 'middle';
+        oc.fillText(i || '100', 0, 0);
+      }
+      oc.restore();
+    }
+  }
+}
+
+// Midline ray passing cleanly through the gap between vane (idx - 1) and vane (idx).
+function gapRay(idx) {
+  const a = turn * (idx - .5) / 200;
+  const twist = Math.sin(3 * a + .4);
+  const tx = 34 * twist;
+  const ty = -361 + 11 * twist;
+  const bx = 0;
+  const by = -264;
+  const dx = tx - bx;
+  const dy = ty - by;
+  // Intersect ray (bx, by) + s*(dx, dy) with outer circle R = 420.
+  const A = dx * dx + dy * dy;
+  const B = 2 * (bx * dx + by * dy);
+  const C = bx * bx + by * by - 420 * 420;
+  const s = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
+  const ox = bx + s * dx;
+  const oy = by + s * dy;
+  const cos = Math.cos(a);
+  const sin = Math.sin(a);
+  return {
+    bx: bx * cos - by * sin,
+    by: bx * sin + by * cos,
+    ox: ox * cos - oy * sin,
+    oy: ox * sin + oy * cos
+  };
+}
+
+wide.onchange = () => { lastValue = destination = undefined; ringWideState = null; update(); };
+
+function draw(n) {
+  const clamped = Math.max(0, Math.min(100, n));
+  if (lastValue !== undefined && Math.abs(lastValue - clamped) < 0.0005) return;
+  lastValue = clamped;
+  text(level, String(Math.round(clamped)));
+  if (!ctx) {
+    $('.dial').style.setProperty('--capacity', clamped + '%');
+    return;
+  }
+  ensureRingCache();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(ringOffLayer, 0, 0);
+
+  const exactVanes = clamped * 2;
+  const full = Math.floor(exactVanes);
+  const frac = exactVanes - full;
+
+  if (full >= 200) {
+    ctx.drawImage(ringOnLayer, 0, 0);
+  } else if (full > 0) {
+    ctx.save();
+    ctx.setTransform(2, 0, 0, 2, 800, 800);
+    const startRay = gapRay(0);
+    const endRay = gapRay(full);
+    const a0 = Math.atan2(startRay.oy, startRay.ox);
+    const a1 = Math.atan2(endRay.oy, endRay.ox);
+    ctx.beginPath();
+    ctx.moveTo(startRay.bx, startRay.by);
+    ctx.lineTo(startRay.ox, startRay.oy);
+    ctx.arc(0, 0, 420, a0, a1, false);
+    ctx.lineTo(endRay.ox, endRay.oy);
+    ctx.lineTo(endRay.bx, endRay.by);
+    ctx.arc(0, 0, 264, Math.atan2(endRay.by, endRay.bx), Math.atan2(startRay.by, startRay.bx), true);
+    ctx.closePath();
+    ctx.clip();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(ringOnLayer, 0, 0);
     ctx.restore();
   }
-  ctx.rotate(n * turn / 100);
+
+  ctx.setTransform(2, 0, 0, 2, 800, 800);
+  if (full < 200 && frac > 0.005) {
+    paintVane(ctx, ringVanes[full], true, frac);
+  }
+
+  ctx.rotate(clamped * turn / 100);
   ctx.fillStyle = 'white';
   ctx.beginPath();
   ctx.moveTo(-6, -263);
@@ -708,6 +849,35 @@ send.hidden = false;
 // Stay on the newest message when the thread changes height.
 if ('ResizeObserver' in window) {
   new ResizeObserver(() => { thread.scrollTop = thread.scrollHeight; }).observe(thread);
+}
+
+// Pause hero animations when the section is off screen or the tab is hidden.
+const demoSection = $('#demo');
+function syncDemoVisibility() {
+  const paused = !demoInView || document.hidden;
+  demoSection.classList.toggle('paused', paused);
+  if (paused && motion) {
+    cancelAnimationFrame(motion);
+    motion = 0;
+    if (destination !== undefined) draw(destination);
+  }
+  if (document.hidden && frame) settle();
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    demoInView = entry.isIntersecting;
+    syncDemoVisibility();
+  }).observe(demoSection);
+}
+document.addEventListener('visibilitychange', syncDemoVisibility);
+if (typeof reduced.addEventListener === 'function') {
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      if (motion) { cancelAnimationFrame(motion); motion = 0; }
+      if (frame) settle();
+      if (destination !== undefined) draw(destination);
+    }
+  });
 }
 
 // Later sections rise into place the first time they scroll into view.
