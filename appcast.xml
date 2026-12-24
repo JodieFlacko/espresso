@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Espresso</title>
+        <item>
+            <title>0.1</title>
+            <pubDate>Thu, 24 Dec 2026 10:56:35 +0100</pubDate>
+            <link>https://jodieflacko.github.io/espresso/</link>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- **Updates from inside the app.** Espresso checks once a day and shows **Update Available…** when there’s a new version. You can turn this off in Settings.
+- **iPhone hotspot** now waits on standby and joins your iPhone when Wi-Fi drops.
+- **Run with lid closed** now locks the Mac and turns its screen off when you close the lid.
+- **New welcome** that finds the accounts already on your Mac. Replay it from Settings → General.
+- **Fixed:** the Keep Awake helper no longer crashes when macOS stops it, and the Keep Awake switches work after an update.
+]]></description>
+            <enclosure url="https://github.com/JodieFlacko/espresso/releases/download/v0.1-24/Espresso.dmg" length="6780655" type="application/octet-stream" sparkle:edSignature="hjt1Mv8FMKz+4hrvVbMBK8Kc8p7Q8yYRzlQV96rgp/ad+wqgkSwlGj/exn2WIMITR+xxRluKL5GZVw6t+m2jCg=="/>
+        </item>
+    </channel>
+</rss>
