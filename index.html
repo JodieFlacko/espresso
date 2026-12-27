@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Espresso — Know what’s left</title>
-<meta name="description" content="See how much Claude, Codex and Antigravity usage you have left in your Mac menu bar.">
+<meta name="description" content="See your Claude, Codex and Antigravity limits in the Mac menu bar, before one stops you mid-task.">
 <meta name="theme-color" content="#0b0c0d">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Espresso — Know what’s left">
-<meta property="og:description" content="See how much Claude, Codex and Antigravity usage you have left in your Mac menu bar.">
+<meta property="og:description" content="See your Claude, Codex and Antigravity limits in the Mac menu bar, before one stops you mid-task.">
 <meta property="og:url" content="https://espresso.giuseppeciccone.it/">
 <meta property="og:image" content="https://espresso.giuseppeciccone.it/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://espresso.giuseppeciccone.it/">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lid.css">
+<link rel="stylesheet" href="phone.css">
 <script defer src="awake.js"></script>
 <script defer src="main.js"></script>
+<script defer src="lid.js"></script>
+<script defer src="phone.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -26,26 +32,28 @@
   <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 .8c.5 5.7 3 8.5 9.2 9.2-6.2.7-8.7 3.5-9.2 9.2-.5-5.7-3-8.5-9.2-9.2C7 9.3 9.5 6.5 10 .8z"/></symbol>
 <symbol id="cube" viewBox="172 130 680 744"><path d="M 241.43 331.78 A 24.00 24.00 0 0 1 241.43 290.22 L 495.00 143.81 A 34.00 34.00 0 0 1 529.00 143.81 L 782.57 290.22 A 24.00 24.00 0 0 1 782.57 331.78 L 694.21 382.80 A 18.00 18.00 0 0 1 676.21 382.80 L 523.00 294.35 A 22.00 22.00 0 0 0 501.00 294.35 L 347.79 382.80 A 18.00 18.00 0 0 1 329.79 382.80 Z" /><path d="M 491.22 836.43 A 24.00 24.00 0 0 1 455.22 857.22 L 201.64 710.81 A 34.00 34.00 0 0 1 184.64 681.37 L 184.64 388.57 A 24.00 24.00 0 0 1 220.64 367.78 L 309.01 418.80 A 18.00 18.00 0 0 1 318.01 434.39 L 318.01 611.30 A 22.00 22.00 0 0 0 329.01 630.35 L 482.22 718.80 A 18.00 18.00 0 0 1 491.22 734.39 Z" /><path d="M 803.36 367.78 A 24.00 24.00 0 0 1 839.36 388.57 L 839.36 681.37 A 34.00 34.00 0 0 1 822.36 710.81 L 568.78 857.22 A 24.00 24.00 0 0 1 532.78 836.43 L 532.78 734.39 A 18.00 18.00 0 0 1 541.78 718.80 L 694.99 630.35 A 22.00 22.00 0 0 0 705.99 611.30 L 705.99 434.39 A 18.00 18.00 0 0 1 714.99 418.80 Z" /><path d="M512 345l145 83v168l-145 83-145-83V428z"/></symbol>
   <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="ic-down" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 2.5v10.5M3.8 8.8 8 13l4.2-4.2"/></symbol>
+  <symbol id="ic-out" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12 12 4M5.2 4H12v6.8"/></symbol>
 </svg>
 <a class="skip" href="#demo">Skip to demo</a>
 <header id="top">
   <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Espresso</a>
   <nav aria-label="Main">
-    <a href="#awake">Keep Awake</a>
+    <a href="#closed">Keep Awake</a>
     <a href="#iphone">iPhone</a>
     <a href="#privacy">Privacy</a>
-    <a href="#get" class="availability">Download <span aria-hidden="true">↘</span></a>
+    <a href="#get" class="availability">Download <svg class="icon" aria-hidden="true"><use href="#ic-down"/></svg></a>
   </nav>
 </header>
 <main>
   <section id="demo" aria-label="Espresso demo" tabindex="-1">
     <div class="copy">
       <h1>Know <br>what’s left<span>.</span></h1>
-      <p>Track Claude, Codex and Antigravity limits across accounts in your Mac menu bar.</p>
+      <p>See your Claude, Codex and Antigravity limits in your Mac menu bar, before one stops you mid-task.</p>
       <div class="hero-cta">
-        <a id="hero-download" class="cta cta-mac" href="https://github.com/JodieFlacko/espresso/releases/latest/download/Espresso.dmg">Download for Mac <span aria-hidden="true">↓</span></a>
-        <a id="hero-download-phone" class="cta cta-phone" href="#get">Get Espresso <span aria-hidden="true">↓</span></a>
-        <small class="meta">Free · macOS 26 or later · Apple silicon and Intel</small>
+        <a id="hero-download" class="cta cta-mac" href="https://github.com/JodieFlacko/espresso/releases/latest/download/Espresso.dmg">Download for Mac <svg class="icon" aria-hidden="true"><use href="#ic-down"/></svg></a>
+        <a id="hero-download-phone" class="cta cta-phone" href="#get">Get Espresso <svg class="icon" aria-hidden="true"><use href="#ic-down"/></svg></a>
+        <small class="meta"><span>Free · macOS 26 or later · Apple silicon and Intel</span><span>Free for Mac and iPhone</span></small>
       </div>
     </div>
 
@@ -146,11 +154,47 @@
     </div>
   </section>
 
+  <section id="closed" aria-labelledby="closed-title" data-state="running">
+    <div class="closed-sticky">
+      <div class="closed-copy">
+        <h2 id="closed-title">Close the lid. <br><em>It keeps running<span>.</span></em></h2>
+        <p>Start a long task and shut your Mac. It locks, the screen goes dark and the work carries on.</p>
+      </div>
+
+      <div class="closed-stage" aria-hidden="true">
+        <canvas class="closed-canvas"></canvas>
+        <div class="closed-fallback">
+          <div class="closed-fallback-slab"></div>
+        </div>
+      </div>
+
+      <div class="closed-dock">
+        <div class="closed-readout">
+          <span class="closed-status-wrap">
+            <i class="closed-dot" aria-hidden="true"></i>
+            <span class="closed-state" role="status">Still running</span>
+          </span>
+          <span class="closed-sep" aria-hidden="true">·</span>
+          <span class="closed-progress">Building… 41 of 60</span>
+        </div>
+
+        <label class="system-option closed-control">
+          <svg class="laptop" aria-hidden="true" viewBox="0 0 31.8 18.2"><g class="lid"><path class="glass" d="M4.6 15V3.2a2.1 2.1 0 0 1 2.1-2.1h18.4a2.1 2.1 0 0 1 2.1 2.1V15Z"/><path class="line" d="M4.6 15.4V3.2a2.1 2.1 0 0 1 2.1-2.1h18.4a2.1 2.1 0 0 1 2.1 2.1v12.2"/><path d="M12.9 1.8h6v.9a.7.7 0 0 1-.7.7h-4.6a.7.7 0 0 1-.7-.7Z"/></g><rect y="15.4" width="31.8" height="2.7" rx="1.35"/></svg>
+          <span>Run with lid closed<small class="closed-sub">Keeps going when you close it</small></span>
+          <input id="closed-toggle" class="switch" type="checkbox" role="switch" checked>
+        </label>
+      </div>
+    </div>
+  </section>
+
   <section id="awake" aria-labelledby="awake-title">
     <div class="awake-copy">
-      <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Keep Awake <span>Mac preview</span></div>
       <h2 id="awake-title">Let it run<span>.</span></h2>
-      <p>Step away mid-build. Keep your Mac awake for up to four hours, or until you switch it off.</p>
+      <p>Keep your Mac awake for up to four hours, or until you switch it off.</p>
+      <dl>
+        <div><dt>Wi-Fi drops?</dt><dd>Your Mac can join your iPhone’s hotspot by itself.</dd></div>
+        <div><dt>Running a local model?</dt><dd>Give the GPU more of your Mac’s memory.</dd></div>
+      </dl>
     </div>
     <div class="stage">
       <canvas id="wave" aria-hidden="true"></canvas>
@@ -162,7 +206,7 @@
               <span>Keep Awake<small>On until 11:11</small></span><input type="checkbox" class="switch" role="switch" checked disabled>
             </label>
             <label id="lid-row" class="system-option">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.2" y="5.5" width="15.6" height="10.4" rx="1.5"/><path d="M2 18.5h20"/></svg>
+              <svg class="laptop" aria-hidden="true" viewBox="0 0 31.8 18.2"><g class="lid"><path class="glass" d="M4.6 15V3.2a2.1 2.1 0 0 1 2.1-2.1h18.4a2.1 2.1 0 0 1 2.1 2.1V15Z"/><path class="line" d="M4.6 15.4V3.2a2.1 2.1 0 0 1 2.1-2.1h18.4a2.1 2.1 0 0 1 2.1 2.1v12.2"/><path d="M12.9 1.8h6v.9a.7.7 0 0 1-.7.7h-4.6a.7.7 0 0 1-.7-.7Z"/></g><rect y="15.4" width="31.8" height="2.7" rx="1.35"/></svg>
               <span>Run with lid closed<small>Sleeps when you close it</small></span>
               <input id="lid" class="switch" type="checkbox" role="switch">
             </label>
@@ -193,12 +237,12 @@
           </div>
           <div class="system-tiles">
             <label class="system-option">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.4 16.3H6.5a4.3 4.3 0 0 1 0-8.6h4.2a4.3 4.3 0 0 1 4 5.9M13.6 7.7h3.9a4.3 4.3 0 0 1 0 8.6h-4.2a4.3 4.3 0 0 1-4-5.9"/></svg>
+              <svg class="links" aria-hidden="true" viewBox="0 0 27 18.2"><path class="line" d="M5.8 11.8A5.4 5.4 0 0 1 6.4 1h7.8a5.4 5.4 0 0 1 0 10.8H11M21.2 6.4a5.4 5.4 0 0 1-.6 10.8h-7a5.4 5.4 0 0 1 0-10.8H16"/></svg>
               <input id="hotspot" class="switch" type="checkbox" role="switch">
               <span>iPhone hotspot<small>When Wi-Fi drops</small></span>
             </label>
             <label class="system-option">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.4"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/><path d="M8.5 2.5V5M12 2.5V5M15.5 2.5V5M8.5 19v2.5M12 19v2.5M15.5 19v2.5M2.5 8.5H5M2.5 12H5M2.5 15.5H5M19 8.5h2.5M19 12h2.5M19 15.5h2.5"/></svg>
+              <svg class="chip" aria-hidden="true" viewBox="0 0 22.2 22.2"><path class="pins" d="M7.5 1v2.5M11.1 1v2.5M14.7 1v2.5M7.5 18.7v2.5M11.1 18.7v2.5M14.7 18.7v2.5M1 7.5h2.5M1 11.1h2.5M1 14.7h2.5M18.7 7.5h2.5M18.7 11.1h2.5M18.7 14.7h2.5"/><g class="off"><rect class="line" x="3.05" y="3.05" width="16.1" height="16.1" rx=".8"/><rect class="line thin" x="7.15" y="7.15" width="7.9" height="7.9" rx=".5"/></g><g class="full"><path fill-rule="evenodd" d="M3.6 2h15a1.6 1.6 0 0 1 1.6 1.6v15a1.6 1.6 0 0 1-1.6 1.6h-15A1.6 1.6 0 0 1 2 18.600v-15A1.6 1.6 0 0 1 3.6 2Zm3.8 4.200a1.200 1.200 0 0 0-1.200 1.200v7.400a1.200 1.200 0 0 0 1.200 1.200h7.400a1.200 1.200 0 0 0 1.200-1.200V7.400a1.200 1.200 0 0 0-1.200-1.200Z"/><rect x="7.8" y="7.8" width="6.6" height="6.6" rx=".7"/></g><rect class="core" x="7.6" y="7.6" width="7" height="7" rx="1.5"/><path class="current" pathLength="1" d="M3.2 19V3.2H19V19H3.2C3.2 13 6 10.6 11.1 11.1"/><path class="current hot" pathLength="1" d="M3.2 19V3.2H19V19H3.2C3.2 13 6 10.6 11.1 11.1"/><rect class="wave" x="1.6" y="1.6" width="19" height="19" rx="4"/><circle class="flash" cx="11.1" cy="11.1" r="11"/></svg>
               <input id="gpu" class="switch" type="checkbox" role="switch">
               <span>Extra GPU memory<small id="memory">18 GB for local models</small></span>
             </label>
@@ -206,47 +250,66 @@
         </div>
       </div>
     </div>
-    <p class="note">Preview only. The timer follows the demo clock and won’t affect your device.</p>
+    <p class="note">Try the switches. This demo won’t change your device.</p>
   </section>
 
-  <section id="iphone">
-    <div>
-      <h2>One glance<br>on the go.</h2>
-      <p>See your selected accounts together in the iPhone Overview widget. Pin one to your Lock Screen.</p>
+  <section id="iphone" aria-labelledby="iphone-title">
+    <div class="iphone-copy">
+      <h2 id="iphone-title">Walk away<span>.</span></h2>
+      <p>Your limits come with you. The Mac sends them to your iPhone through iCloud.</p>
     </div>
-    <div class="detail">
-      <img src="iphone-home.jpg" alt="Espresso Overview widget showing 5-Hour and Weekly limits for three sample accounts" width="680" height="316" loading="lazy">
+    <div class="phone-views" role="group" aria-label="Choose a screen">
+      <button data-view="lock" aria-pressed="true" disabled><b>Lock Screen</b><small>One glance, no unlocking.</small></button>
+      <button data-view="home" aria-pressed="false" disabled><b>Home Screen</b><small>Switch accounts right in the widget.</small></button>
+      <button data-view="app" aria-pressed="false" disabled><b>App</b><small>Every limit, and when it resets.</small></button>
+    </div>
+    <div class="phone-demo"><div class="handset"><i class="volume" aria-hidden="true"></i><button class="side" aria-label="Side button: sleep or wake" disabled></button><div class="screen" role="group" aria-label="iPhone demo">
+      <img src="iphone-app.webp" width="804" height="1181" loading="lazy" alt="Espresso on iPhone with three sample accounts, each showing its 5-Hour and Weekly limits and when they reset">
+    </div></div></div>
+    <div class="phone-after">
+      <p class="note" hidden><span id="phone-state"></span> <button id="phone-send"></button><span id="phone-tail"></span></p>
+      <a class="more" href="https://testflight.apple.com/join/pEN3HvB5">Join the iPhone beta <svg class="icon" aria-hidden="true"><use href="#ic-out"/></svg></a>
     </div>
   </section>
-  <section class="end" aria-label="Privacy and download">
-    <div id="privacy">
-      <h2>Private by design.</h2>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">It never reads your chats<span>.</span></h2>
+    <div>
       <p>Espresso checks usage on your Mac. It reads your account email and limits, and checks go straight to each AI’s own service. It never reads chats, project files, or passwords.</p>
       <p>Account aliases, limits and reset times sync to your iPhone through your private iCloud database. Sign-in tokens and email addresses stay out of that sync.</p>
+      <a class="more" href="privacy.html">Read the privacy details</a>
     </div>
-    <div id="get">
-      <h2 class="sr">Download</h2>
-      <a id="mac-download" href="https://github.com/JodieFlacko/espresso/releases/latest/download/Espresso.dmg">
-        <span>Espresso for Mac<small>Free · macOS 26 or later · Apple silicon and Intel</small></span>
-        <b>Download ↓</b>
-      </a>
-      <a id="phone-download" href="https://testflight.apple.com/join/pEN3HvB5">
-        <span>Espresso for iPhone<small>iOS 26 or later · TestFlight</small></span>
-        <b>Join TestFlight ↗</b>
-      </a>
-      <ul class="reqs" aria-label="Requirements">
-        <li><strong>Claude</strong> needs Claude Code or the Claude app.</li>
-        <li><strong>Antigravity</strong> needs its command-line tool or the Gemini app.</li>
-        <li><strong>Codex</strong> signs in through the browser, with nothing to install.</li>
-      </ul>
-      <p class="update-note">Have 0.1 (16)? Download once more. After that, Espresso updates itself.</p>
+  </section>
+
+  <section id="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Espresso<span>.</span></h2>
+    <div class="platforms">
+      <div class="for-mac">
+        <h3>Mac</h3>
+        <p>Free · macOS 26 or later · Apple silicon and Intel</p>
+        <a id="mac-download" class="cta" href="https://github.com/JodieFlacko/espresso/releases/latest/download/Espresso.dmg">Download for Mac <svg class="icon" aria-hidden="true"><use href="#ic-down"/></svg></a>
+      </div>
+      <div class="for-iphone">
+        <h3>iPhone</h3>
+        <p>Free beta · iOS 26 or later · Needs Espresso on your Mac</p>
+        <a id="phone-download" class="cta" href="https://testflight.apple.com/join/pEN3HvB5">Join on TestFlight <svg class="icon" aria-hidden="true"><use href="#ic-out"/></svg></a>
+      </div>
     </div>
+    <ul class="reqs" aria-label="Requirements">
+      <li><strong>Claude</strong> needs Claude Code or the Claude app.</li>
+      <li><strong>Antigravity</strong> needs its command-line tool or the Gemini app.</li>
+      <li><strong>Codex</strong> signs in through the browser, with nothing to install.</li>
+    </ul>
+    <p class="update-note">Have 0.1 (16)? Download once more. After that, Espresso updates itself.</p>
   </section>
 </main>
 <footer>
   <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Espresso</a>
-  <small>Simulated chats and usage</small>
-  <a href="#top">Back to top ↑</a>
+  <p>Made by <a href="https://giuseppeciccone.it/">Giuseppe Ciccone</a>. Not affiliated with Anthropic, OpenAI or Google. Chats and usage on this page are simulated.</p>
+  <nav aria-label="Footer">
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/JodieFlacko/espresso/issues">Report a problem</a>
+  </nav>
 </footer>
 
 <dialog id="settings" aria-label="Espresso Settings" aria-describedby="preview">

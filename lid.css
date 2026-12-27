@@ -1,0 +1,237 @@
+/* Close the lid — second signature moment. All rules scoped under #closed. */
+#closed {
+  --accent: #95f01d;
+  --closed-surface: #16181a;
+  --closed-border: #ffffff22;
+  position: relative;
+  border-top: 1px solid var(--rule);
+  background: var(--ink);
+  overflow: clip;
+}
+
+#closed.closed-js { height: 220vh }
+
+#closed .closed-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(10px, 2vh, 22px);
+  padding: clamp(28px, 4.8vh, 54px) 0 clamp(24px, 4vh, 44px);
+  overflow: clip;
+}
+
+#closed:not(.closed-js) .closed-sticky {
+  position: static;
+  height: auto;
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+#closed .closed-copy,
+#closed .closed-dock {
+  width: 100%;
+  padding-inline: var(--pad);
+  display: grid;
+  justify-items: center;
+  z-index: 1;
+}
+
+#closed .closed-copy {
+  text-align: center;
+  gap: 12px;
+}
+
+#closed .closed-copy h2 {
+  font-size: clamp(36px, 4.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.042em;
+  font-weight: 570;
+  color: #f5f5f1;
+}
+
+#closed .closed-copy h2 span { color: var(--volt) }
+
+/* The promise lights up once the lid is shut and the work is still going. */
+#closed .closed-copy em { font-style: normal; transition: color .5s ease }
+#closed .closed-copy em span { transition: color .5s ease }
+#closed.closed-js:is([data-state="open"], [data-state="asleep"]) .closed-copy :is(em, em span) { color: #6d7074 }
+
+#closed .closed-copy p {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.42;
+  color: var(--muted);
+  max-width: 540px;
+  text-wrap: balance;
+}
+
+#closed .closed-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+#closed .closed-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#closed:not(.closed-js) .closed-canvas { display: none }
+
+/* Static fallback when JavaScript is unavailable. */
+#closed .closed-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 240px;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, #b2ff3755 6px 8px);
+  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
+}
+
+#closed .closed-fallback-slab {
+  width: min(320px, 74vw);
+  height: 22px;
+  border-radius: 7px 7px 11px 11px;
+  background: linear-gradient(180deg, #32363d 0 38%, #101214 38% 46%, #24272c 46% 100%);
+  box-shadow: inset 0 1px 0 #ffffff38, 0 14px 28px #000c;
+}
+
+#closed.closed-js .closed-fallback,
+#closed:not(.closed-js) .closed-control { display: none }
+
+#closed .closed-dock { gap: 14px }
+
+#closed .closed-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  min-height: 26px;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: #f5f5f1;
+  font-variant-numeric: tabular-nums;
+  transition: opacity .28s ease;
+}
+
+#closed .closed-status-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 580;
+}
+
+#closed .closed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--volt);
+  transition: background-color .28s ease;
+}
+
+#closed .closed-sep { color: #ffffff44 }
+
+#closed .closed-progress {
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+
+#closed[data-state="open"] .closed-readout { opacity: .72 }
+#closed[data-state="asleep"] .closed-dot { background: #6c6f73 }
+#closed[data-state="asleep"] .closed-status-wrap { color: #9b9da1 }
+#closed[data-state="asleep"] .closed-progress { color: #7c7f83 }
+
+#closed .closed-control {
+  width: min(100%, 420px);
+  min-height: 58px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--closed-surface);
+  border: 1px solid var(--closed-border);
+  color: #f3f3f4;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+#closed .closed-control:hover {
+  border-color: #ffffff38;
+  background: #1b1d20;
+}
+
+#closed .closed-control > span {
+  display: block;
+  min-width: 0;
+  font-weight: 600;
+}
+
+#closed .closed-control small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 430;
+  margin-top: 2px;
+}
+
+#closed .closed-control svg { flex: none }
+#closed .closed-control .switch { margin-left: auto }
+
+@media (max-width: 900px) {
+  #closed.closed-js { height: 180vh }
+  #closed .closed-sticky { gap: 10px; padding: 24px 0 24px }
+  #closed .closed-copy { gap: 8px }
+  #closed .closed-copy h2 { font-size: clamp(36px, 11vw, 60px) }
+  #closed .closed-copy p { font-size: 15px; max-width: 340px }
+  #closed .closed-control { min-height: 60px; padding: 12px 14px }
+}
+
+@media (max-width: 360px) {
+  #closed .closed-copy h2 { font-size: 34px }
+  #closed .closed-control { gap: 10px; padding: 10px 12px }
+}
+
+/* Short landscape phones (e.g. 844x390): keep the full scene inside one viewport. */
+@media (max-height: 500px) {
+  #closed.closed-js { height: 180vh }
+  #closed .closed-sticky { gap: 4px; padding: 10px 0 10px }
+  #closed .closed-copy { gap: 2px }
+  #closed .closed-copy h2 { font-size: clamp(22px, 3.2vw, 30px) }
+  #closed .closed-copy h2 br { display: none }
+  #closed .closed-copy p { font-size: 13px; max-width: 620px }
+  #closed .closed-stage { min-height: 140px }
+
+  #closed .closed-dock {
+    grid-template-columns: auto minmax(260px, 360px);
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  #closed .closed-readout { justify-content: flex-end; font-size: 13px }
+  #closed .closed-control { width: 100%; min-height: 46px; padding: 7px 12px; font-size: 13px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #closed, #closed.closed-js { height: auto }
+  #closed .closed-sticky { position: static; height: auto; padding-block: clamp(56px, 7vw, 96px) }
+  #closed .closed-stage { height: clamp(260px, 42vw, 380px) }
+}
+
+@media (forced-colors: active) {
+  #closed .closed-control { border: 1px solid ButtonText }
+  #closed .closed-dot { background: CanvasText }
+}

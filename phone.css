@@ -1,0 +1,203 @@
+/* A working iPhone. Drawn at 402 × 874, the size of a real screen, then zoomed. Measures follow the SwiftUI views in iPhone/. */
+#iphone {
+  display: grid;
+  grid-template: "copy phone" 1fr "views phone" auto "after phone" 1fr / 44% 56%;
+  padding: clamp(64px, 6vw, 110px) var(--pad);
+  border-top: 1px solid var(--rule);
+  background: #101112;
+  overflow: clip;
+}
+.iphone-copy { grid-area: copy; align-self: end }
+.iphone-copy p { max-width: min(100% - 36px, 430px) }
+.phone-views { grid-area: views; margin-top: 34px; max-width: 455px; border-top: 1px solid var(--rule) }
+.phone-views button {
+  display: block;
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.phone-views b { display: block; font-size: 17px; font-weight: 560 }
+.phone-views button:hover b { color: #f5f5f1 }
+.phone-views [aria-pressed=true] b { color: var(--volt) }
+.phone-after { grid-area: after; margin-top: 18px; max-width: 455px }
+.phone-after .note { min-height: 44px }
+.phone-after button { padding: 0; color: #f5f5f1; font: inherit; text-decoration: underline; text-decoration-color: #ffffff60; text-underline-offset: 3px }
+.phone-after button:hover { text-decoration-color: currentColor }
+
+.phone-demo { grid-area: phone; place-self: center; --z: .84; width: calc(424px * var(--z)); height: calc(896px * var(--z)) }
+.handset {
+  zoom: var(--z);
+  position: relative;
+  isolation: isolate;
+  width: 424px;
+  height: 896px;
+  padding: 11px;
+  border-radius: 73px;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px #ffffff26, inset 0 0 0 4px #3b3d40, inset 0 0 0 5px #0008, 0 30px 70px #0009;
+}
+.screen {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  border-radius: 62px;
+  background: #000;
+  color: #fff;
+  font: 15px/1.28 system-ui;
+  user-select: none;
+  contain: strict;
+}
+.screen > img { width: 100%; height: auto; margin-top: 90px }
+.screen button { display: block; padding: 0; color: inherit; font: inherit; text-align: left; border-radius: 12px }
+.screen .icon { display: block }
+.island { position: absolute; z-index: 5; top: 13px; left: 50%; width: 124px; height: 36px; transform: translateX(-50%); border-radius: 20px; background: #000; pointer-events: none; transition: width .5s cubic-bezier(.3, 1.4, .5, 1) }
+.island svg { position: absolute; left: 13px; top: 10px; width: 12px; height: 16px; fill: #fff; opacity: 0; transition: opacity .2s }
+.shackle { fill: none; stroke: #fff; stroke-width: 1.8; transform-origin: 10.5px 9px }
+.island.scan { width: 176px }
+.island.scan svg { opacity: 1; transition-delay: .15s }
+.island.scan .shackle { animation: unlatch 1.9s }
+@keyframes unlatch { 0%, 45% { transform: none } 55%, 100% { transform: translateY(-1.5px) rotate(24deg) } }
+.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; background: #08090a; transition: opacity .4s }
+.screen > .wallpaper { opacity: .62 }
+/* Position, size and opacity come from the springs in phone.js. */
+.pane { position: absolute; inset: 0; visibility: hidden }
+.home { visibility: visible }
+.lock { z-index: 3; overflow: hidden; border-radius: 0 0 62px 62px; background: #08090a; transition: filter .45s; will-change: transform }
+.app { z-index: 2; background: #000; transform-origin: 0 0; will-change: transform }
+.ghost { position: absolute; inset: 0 auto auto 0; width: 402px; height: 874px; transform-origin: 0 0; pointer-events: none }
+.ghost .copy { position: static }
+.ghost .widget { height: 874px }
+.ghost img { display: block }
+.edge { position: absolute; z-index: 6; left: 0; right: 0; touch-action: none }
+.edge.top { top: 0; height: 56px }
+.screen[data-view=lock] .edge.top { display: none }
+.status { position: absolute; z-index: 4; inset: 0 0 auto; height: 60px; padding: 21px 33px 0 51px; display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none }
+.status svg { fill: #fff; width: auto; height: 12.5px }
+.status svg:first-of-type { margin-left: auto }
+.screen .home-bar { bottom: 0; height: 70px; border-radius: 0 0 62px 62px }
+.screen[data-view=lock] .home-bar { height: 150px }
+.home-bar::after { content: ""; position: absolute; left: 129px; right: 129px; bottom: 8px; height: 5px; border-radius: 3px; background: #fff }
+
+/* Pressing. The pointer becomes a fingertip, as in Apple's simulator. */
+.screen, .screen button, .screen a { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23fff' fill-opacity='.35' stroke='%23fff' stroke-opacity='.8' stroke-width='1.500'/%3E%3C/svg%3E") 16 16, pointer; touch-action: pan-y; -webkit-touch-callout: none }
+.screen .edge { touch-action: none }
+.widget, .rect, .circle, .more-dots { transition: transform .25s cubic-bezier(.3, 1.3, .5, 1) }
+.widget:has(.body:active), .overview:active, .rect:active, .circle:active, .more-dots:active { transform: scale(.965) }
+.launch:active img { filter: brightness(.6) }
+.steps button:active i { background: #ffffff3d }
+.dragging * { transition: none !important }
+.side, .volume { position: absolute; z-index: -1; width: 5px; border-radius: 2px; background: linear-gradient(#57595d, #3b3d40 12% 88%, #2a2b2d) }
+.side { top: 262px; right: -3px; height: 104px; padding: 0; transition: transform .1s }
+.side::after { content: ""; position: absolute; inset: -14px -18px -14px -6px }
+.side:active { transform: translateX(-2px) }
+.volume { left: -3px; top: 240px; height: 62px; box-shadow: 0 78px #46484c, 0 -66px 0 -14px #46484c }
+
+/* Lock Screen: everything is white on the wallpaper, as iOS tints it. */
+.screen .unlock { position: absolute; inset: 0; border-radius: 62px }
+.lock-date { position: absolute; top: 88px; width: 100%; text-align: center; font-size: 20px; font-weight: 560; pointer-events: none }
+.lock-date i { font-style: normal; margin-left: 9px }
+.lock-date .icon { display: inline-block; vertical-align: -2px; font-size: 17px; margin-right: 3px }
+.lock-time { position: absolute; top: 102px; width: 100%; text-align: center; font-size: 108px; line-height: 1.12; font-weight: 520; letter-spacing: -.035em; font-variant-numeric: tabular-nums; pointer-events: none }
+.hint { position: absolute; bottom: 30px; width: 100%; max-width: none; margin: 0; text-align: center; font-size: 15px; font-weight: 500; letter-spacing: 0; color: #ffffffd0; pointer-events: none; animation: appear .6s 1.6s backwards }
+/* Asleep, the Always-On display keeps the clock and widgets, dimmed. */
+.asleep .lock { filter: brightness(.5) saturate(.6) }
+.asleep .lock .wallpaper { opacity: .35 }
+.asleep .hint, .asleep .status, .asleep .home-bar::after { visibility: hidden }
+.accessories { position: absolute; top: 240px; left: 27px; right: 27px; display: grid; grid-template-columns: 160px 72px 72px; justify-content: space-between }
+.rect { height: 72px }
+.rect > span { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 500; line-height: 13px; color: #ffffffb3; font-variant-numeric: tabular-nums }
+.rect > .who { justify-content: flex-start; gap: 5px; font-size: 12px; font-weight: 600; line-height: 16px; color: #fff; margin-bottom: 3px }
+.rect small { font-size: 11px; font-weight: 400; color: #ffffffb3; padding: 0 }
+.rect b { font-weight: 700; color: #fff }
+.lock .bar-line { height: 4px; margin: 2px 0 3.5px; color: #fff; background: #ffffff38 }
+.circle { position: relative; width: 72px; height: 72px; display: grid !important; place-content: center; justify-items: center; font-size: 11px !important; font-weight: 600 !important; line-height: 13px !important; border-radius: 50% !important; font-variant-numeric: tabular-nums }
+.circle > .icon { font-size: 13px }
+.circle .gauge { position: absolute; inset: 4px; transform: rotate(-90deg); fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round }
+.gauge circle:first-child { opacity: .22 }
+.gauge circle:last-child { transition: stroke-dasharray .4s }
+
+/* Home Screen widgets */
+.widget { position: absolute; border-radius: 25px; background: #1c1c1e }
+.overview { top: 76px; left: 19px; width: 364px; height: 170px; padding: 11px 16px }
+.overview .heads { display: flex; justify-content: flex-end; gap: 16px; font-size: 11px; font-weight: 500; line-height: 13px; color: #ebebf599; margin-bottom: 4px }
+.heads span { width: 64px; text-align: center }
+.overview button { width: 100%; height: 40px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; border-radius: 6px }
+.overview button > .icon { font-size: 18px }
+.name { font-weight: 600; line-height: 18px; margin-right: auto }
+.screen .name small, .card small { display: block; padding: 0; font-size: 11px; line-height: 13px; font-weight: 400; color: #ebebf599 }
+.col { width: 64px; text-align: center; font-variant-numeric: tabular-nums }
+.col + .col { margin-left: 8px }
+.col b { display: block; font-weight: 600; line-height: 19px }
+.col em, .col u { display: block; font: 500 11px/13px system-ui; color: #ebebf599; text-decoration: none }
+.col u { font-weight: 400; margin-top: 2px }
+.bar-line { display: block; height: 3px; margin-top: 2.5px; border-radius: 4px; overflow: hidden; color: #30d158; background: #ffffff24 }
+.bar-line::before { content: ""; display: block; width: var(--level); height: 100%; border-radius: inherit; background: currentColor; transition: width .4s }
+.screen :not(.lock *).bar-line.low { color: #ff9230; background: #ff923038 }
+.screen :not(.lock *).bar-line.critical { color: #ff453a; background: #ff453a47 }
+.small { top: 270px; left: 19px; width: 170px; height: 170px }
+.small .body { width: 100%; height: 126px; padding: 14px 14px 0; border-radius: 25px }
+.small .who { display: flex; gap: 8px; height: 33px }
+.small .who .icon { font-size: 19px }
+.small .cols { display: flex; gap: 12px; margin-top: 7px }
+.small .col { flex: 1; margin: 0 }
+.small .col b { font-size: 20px; line-height: 25px }
+.small .bar-line { height: 4px; margin-top: 3px }
+.steps { display: flex; align-items: center; justify-content: space-between; height: 44px }
+.screen .steps button { width: 56px; height: 44px; padding: 7px 0 0 14px }
+.screen .steps button:last-child { padding: 7px 14px 0 10px }
+.steps i { display: grid; place-items: center; width: 32px; height: 22px; border-radius: 11px; background: #ffffff14 }
+.steps svg { width: 8px; height: 12px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.dots { display: flex; gap: 4px; margin-top: 7px }
+.dots i { width: 4px; height: 4px; border-radius: 2px; background: #ffffff38; transition: width .25s, background .25s }
+.dots .on { width: 12px; background: #ffffffd9 }
+.screen .launch { position: absolute; top: 283px; left: 254px; width: 74px; text-align: center; font-size: 12px; font-weight: 500 }
+.launch img { display: block; width: 64px; height: 64px; margin: 0 5px 5px }
+
+/* The app: one card per account */
+.list { position: absolute; inset: 0 }
+.app h3 { transform-origin: 0 100%; position: absolute; top: 118px; left: 20px; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .01em }
+.screen .more-dots { position: absolute; top: 62px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: #1f1f20; box-shadow: inset 0 0 0 1px #ffffff1c; display: flex; align-items: center; justify-content: center; gap: 3.5px }
+.more-dots i { width: 4px; height: 4px; border-radius: 50%; background: #fff }
+.menu { position: absolute; top: 62px; right: 16px; width: 236px; height: 60px; padding: 0 20px; display: flex; align-items: center; gap: 14px; border-radius: 30px; background: #2b2b2de8; box-shadow: inset 0 0 0 1px #ffffff1f, 0 16px 40px #000a; font-size: 17px; transform-origin: 214px 22px }
+a.menu:hover { color: inherit }
+.menu svg { width: 18px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.spinner { position: absolute; top: 122px; left: 187px; width: 28px; height: 28px; stroke: #ebebf599; stroke-width: 2.6; stroke-linecap: round }
+.spinner.busy { animation: petals .8s steps(8) infinite }
+@keyframes petals { to { transform: rotate(360deg) } }
+.cards { position: absolute; top: 174px; left: 16px; right: 16px }
+.card { margin-bottom: 12px; padding: 17px 16px 15px; border-radius: 26px; background: #1c1c1e; transition: background .35s }
+.card.opened { background: #3a3a3f }
+.card .who { display: flex; gap: 10px; min-height: 24px; font-size: 17px; font-weight: 600; line-height: 22px }
+.card .who .icon { font-size: 24px }
+.card small { font-size: 15px; line-height: 20px }
+.card .cols { display: flex; gap: 24px; margin-top: 11px }
+.card .col { flex: 1; width: auto; margin: 0; text-align: left }
+.card .col em { font: 400 15px/20px system-ui }
+.card .col b { font-size: 28px; line-height: 33px }
+.card .bar-line { height: 6px; margin: 4px 0 7px }
+.card .col u { font-size: 13px; line-height: 17px; margin: 0 }
+.cards > p { max-width: none; margin: 2px 16px; font-size: 13px; line-height: 17px; letter-spacing: 0; color: #ebebf599 }
+
+@media (min-width: 881px) and (max-width: 1150px), (min-width: 881px) and (max-height: 820px) { .phone-demo { --z: .76 } }
+@media (min-width: 1700px) and (min-height: 1000px) { .phone-demo { --z: .98 } }
+/* On small screens the choices become one row, right above the phone they change. */
+@media (max-width: 880px) {
+  #iphone { grid-template: "copy" "views" "phone" "after" / 100% }
+  .iphone-copy, .phone-after { text-align: center; justify-self: center }
+  .iphone-copy p { max-width: 400px; margin-inline: auto }
+  .phone-views { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 440px; margin: 28px auto; padding: 3px; border: 0; border-radius: 26px; background: #ffffff14 }
+  .phone-views button { min-height: 44px; padding: 0; border: 0; border-radius: 23px; text-align: center }
+  .phone-views b { font-size: 15px; color: #f5f5f1 }
+  .phone-views small { display: none }
+  .phone-views [aria-pressed=true] { background: #ffffff26 }
+  .phone-demo { --z: .82 }
+  .phone-after { margin-top: 30px }
+}
+@media (max-width: 380px) { .phone-demo { --z: .66 } }
+@media (prefers-reduced-motion: reduce) { .screen * { transition: none !important } }
+@media (forced-colors: active) { .bar-line { border: 1px solid CanvasText } .bar-line::before { background: CanvasText } }

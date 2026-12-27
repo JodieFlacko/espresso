@@ -213,6 +213,7 @@ function updatePanel() {
   text($('#status span'), lowest + '%');
   statusButton.setAttribute('aria-label', 'Espresso menu bar panel, ' + label + (awake.combined() ? ', Keep Awake is on' : ''));
   text($('#clock'), timeOfDay());
+  document.dispatchEvent(new Event('usage')); // the iPhone shows these numbers too
 
   for (const row of rows) {
     if (row.hidden) continue;
@@ -887,7 +888,7 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     entry.target.classList.add('shown');
     reveal.unobserve(entry.target);
   }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.awake-copy, .stage, #awake .note, #iphone > div, #privacy, #get').forEach(el => {
+  $$('.awake-copy, .stage, #awake .note, .iphone-copy, .phone-demo').forEach(el => {
     el.classList.add('reveal');
     reveal.observe(el);
   });
