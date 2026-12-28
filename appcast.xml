@@ -4,20 +4,15 @@
         <title>Espresso</title>
         <item>
             <title>0.1</title>
-            <pubDate>Mon, 28 Dec 2026 13:10:54 +0100</pubDate>
+            <pubDate>Mon, 28 Dec 2026 21:54:29 +0100</pubDate>
             <link>https://espresso.giuseppeciccone.it/</link>
-            <sparkle:version>26</sparkle:version>
+            <sparkle:version>27</sparkle:version>
             <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[- **Your iPhone can control your Mac.** Turn Keep Awake on or off, set a timer, lock the screen or put your Mac to sleep. You need the new Espresso for iPhone, on the same iCloud account. You can turn this off in Settings → General.
-- **Extra GPU memory** now works on every Apple silicon Mac with 16 GB of memory or more.
-- **New Performance window** (⌘P) shows how hard your Mac is working: GPU, memory, heat and CPU, and the apps behind it.
-- **Easier start.** The welcome lists Claude, Codex and Antigravity, with a way to sign in to each. Replay it from Settings → General.
-- **Run with lid closed** turns itself off at 15% battery, so your Mac doesn’t run flat in a bag.
-- **Clearer limits.** A limit that just reset keeps its place and is checked again right away. A signed-out account shows **Sign In Again…**.
-- The Keep Awake dial shows the time left, and its animations are smoother.
+            <description sparkle:format="markdown"><![CDATA[- **Clearer Antigravity limits.** When the weekly limit is used up, the 5-hour limit shows its real percentage and when you can use it again, instead of a dash.
+- **An honest menu bar.** If you show the 5-hour limit there, it says 0% while the weekly limit is used up, for Claude, Codex and Antigravity.
 ]]></description>
-            <enclosure url="https://github.com/JodieFlacko/espresso/releases/download/v0.1-26/Espresso.dmg" length="8274397" type="application/octet-stream" sparkle:edSignature="A6YlNNh6ap273tYK1nD5FSwdtrHQx4IlPc5s3gUabtiZZvzgJlTR72mncFWlAf7utjrsMm+U65tOSyAp+SQGDg=="/>
+            <enclosure url="https://github.com/JodieFlacko/espresso/releases/download/v0.1-27/Espresso.dmg" length="8273090" type="application/octet-stream" sparkle:edSignature="18b28f52YuuxmE2qYwZydLzNX4eIbR3LLzg1idaDBwKcEVH/HQkQy5Gyytg3l2om7QDeDRT3kh9C9xwpJfZSCA=="/>
         </item>
     </channel>
 </rss>
