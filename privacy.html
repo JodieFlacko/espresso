@@ -17,24 +17,26 @@
 </header>
 <main class="legal">
   <h1>Privacy</h1>
-  <p>Espresso has no accounts of its own, no ads and no analytics. The developer never sees your accounts or limits.</p>
+  <p>Espresso has no accounts of its own, no server, no ads and no analytics. The developer never sees your accounts or limits.</p>
 
   <h2>What it reads</h2>
-  <p>For each account you add: its email address, its limits and when they reset. Your Mac asks Claude, Codex and Antigravity directly, about every five minutes.</p>
-  <p>Espresso never reads chats, project files, or passwords. To see every command it runs, open Settings → General → See What It Runs.</p>
+  <p>For each account you add: its email address, its limits and when they reset. Your Mac asks Claude Code, Codex and Antigravity directly, about every five minutes. If you sign in with ChatGPT on your iPhone, Espresso asks OpenAI directly for your Codex limits; there is no Espresso server.</p>
+  <p>Espresso never reads chats, project files, or passwords. To see every command the Mac app runs, open Settings → General → See What It Runs.</p>
 
   <h2>Where sign-ins stay</h2>
-  <p>You sign in on each AI’s own page, in your browser. Codex sign-ins are kept in your Mac’s Keychain. Claude and Antigravity sign-ins are kept by their own tools, in separate folders on your Mac. Removing an account deletes the sign-in Espresso created and leaves your command-line logins alone.</p>
+  <p>You sign in on each AI’s own page. Codex sign-ins on Mac are kept in your Mac’s Keychain. ChatGPT sign-in on iPhone happens on OpenAI’s own page, and the tokens stay in that iPhone’s Keychain. Claude Code and Antigravity sign-ins are kept by their own tools on your Mac. Removing an account deletes the sign-in Espresso created and leaves your command-line logins alone.</p>
 
-  <h2>What goes to your iPhone</h2>
-  <p>Account aliases, limits and reset times, through your private iCloud database. Sign-in tokens and email addresses stay on your Mac.</p>
+  <h2>What goes between your Mac and iPhone</h2>
+  <p>Account aliases, limits and reset times, through your private iCloud database. Sign-in tokens and email addresses stay out of that sync. For Codex accounts, the Mac also includes a 4-character code derived from the ChatGPT email so your iPhone can tell it is the same account; the email address cannot be recovered from that code.</p>
+  <p>Your Mac also shares its name, battery level, and whether it’s awake, asleep, or has its lid closed. When you control it from your iPhone, the command travels the same way. You can turn off Control from iPhone in the Mac app’s Settings.</p>
+  <p>Connect Directly is off until you turn it on. Your iPhone then sends commands straight to your Mac, encrypted, when they’re on the same network. To find each other they share the Mac’s network address and a temporary key through your private iCloud database.</p>
 
   <h2>Updates and this website</h2>
   <p>The Mac app checks this website for a new version once a day. You can turn that off in Settings. The site and downloads are hosted by GitHub, which sees your IP address when you visit. The iPhone beta comes through Apple’s TestFlight, which shares crash reports and any feedback you send with the developer.</p>
 
   <h2>Questions</h2>
   <p><a href="https://github.com/JodieFlacko/espresso/issues">Ask on GitHub</a>. Issues there are public, so leave out anything private.</p>
-  <p class="updated">Updated 27 December 2026</p>
+  <p class="updated">Updated 28 December 2026</p>
 </main>
 </body>
 </html>
