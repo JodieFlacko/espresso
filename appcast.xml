@@ -4,18 +4,20 @@
         <title>Espresso</title>
         <item>
             <title>0.1</title>
-            <pubDate>Thu, 24 Dec 2026 10:56:35 +0100</pubDate>
-            <link>https://jodieflacko.github.io/espresso/</link>
-            <sparkle:version>24</sparkle:version>
+            <pubDate>Mon, 28 Dec 2026 13:10:54 +0100</pubDate>
+            <link>https://espresso.giuseppeciccone.it/</link>
+            <sparkle:version>26</sparkle:version>
             <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[- **Updates from inside the app.** Espresso checks once a day and shows **Update Available…** when there’s a new version. You can turn this off in Settings.
-- **iPhone hotspot** now waits on standby and joins your iPhone when Wi-Fi drops.
-- **Run with lid closed** now locks the Mac and turns its screen off when you close the lid.
-- **New welcome** that finds the accounts already on your Mac. Replay it from Settings → General.
-- **Fixed:** the Keep Awake helper no longer crashes when macOS stops it, and the Keep Awake switches work after an update.
+            <description sparkle:format="markdown"><![CDATA[- **Your iPhone can control your Mac.** Turn Keep Awake on or off, set a timer, lock the screen or put your Mac to sleep. You need the new Espresso for iPhone, on the same iCloud account. You can turn this off in Settings → General.
+- **Extra GPU memory** now works on every Apple silicon Mac with 16 GB of memory or more.
+- **New Performance window** (⌘P) shows how hard your Mac is working: GPU, memory, heat and CPU, and the apps behind it.
+- **Easier start.** The welcome lists Claude, Codex and Antigravity, with a way to sign in to each. Replay it from Settings → General.
+- **Run with lid closed** turns itself off at 15% battery, so your Mac doesn’t run flat in a bag.
+- **Clearer limits.** A limit that just reset keeps its place and is checked again right away. A signed-out account shows **Sign In Again…**.
+- The Keep Awake dial shows the time left, and its animations are smoother.
 ]]></description>
-            <enclosure url="https://github.com/JodieFlacko/espresso/releases/download/v0.1-24/Espresso.dmg" length="6780655" type="application/octet-stream" sparkle:edSignature="hjt1Mv8FMKz+4hrvVbMBK8Kc8p7Q8yYRzlQV96rgp/ad+wqgkSwlGj/exn2WIMITR+xxRluKL5GZVw6t+m2jCg=="/>
+            <enclosure url="https://github.com/JodieFlacko/espresso/releases/download/v0.1-26/Espresso.dmg" length="8274397" type="application/octet-stream" sparkle:edSignature="A6YlNNh6ap273tYK1nD5FSwdtrHQx4IlPc5s3gUabtiZZvzgJlTR72mncFWlAf7utjrsMm+U65tOSyAp+SQGDg=="/>
         </item>
     </channel>
 </rss>
