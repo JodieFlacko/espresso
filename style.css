@@ -453,11 +453,10 @@ h3 { margin: 0; font-size: 28px; font-weight: 570; letter-spacing: -.025em }
   padding: 22px 0 0;
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 7px 32px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 36px;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--muted);
 }
 .reqs strong { color: #f5f5f1; font-weight: 560 }
@@ -468,6 +467,48 @@ h3 { margin: 0; font-size: 28px; font-weight: 570; letter-spacing: -.025em }
   color: var(--muted);
   max-width: none;
 }
+#start {
+  padding: clamp(64px, 6.5vw, 110px) var(--pad);
+  border-top: 1px solid var(--rule);
+}
+#start h2 {
+  font-size: clamp(34px, 3.8vw, 56px);
+  letter-spacing: -.035em;
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  gap: 36px 0;
+  margin-top: clamp(28px, 3.5vw, 48px);
+}
+.start-mac { padding-right: clamp(24px, 4vw, 64px) }
+.start-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 16px 0 0;
+  padding: 0;
+  max-width: 520px;
+}
+.start-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 14px 0 14px 28px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.start-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  color: var(--volt);
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+.start-steps strong { color: #f5f5f1; font-weight: 560 }
 footer { border-top: 1px solid var(--rule); font-size: 14px; gap: 40px; height: auto; min-height: 140px }
 footer p { max-width: 460px; font-size: 14px; letter-spacing: 0 }
 footer p a { display: inline; color: #f5f5f1; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff60 }
@@ -510,6 +551,8 @@ footer nav { gap: 24px; font-size: 14px }
   #privacy { grid-template-columns: 100% }
   #privacy { gap: 26px }
   .reqs { grid-template-columns: 100% }
+  .start-grid { grid-template-columns: 100%; gap: 40px }
+  .start-mac { padding-right: 0 }
   footer { flex-wrap: wrap; padding-block: 34px; gap: 14px 40px }
   footer p { order: 1; flex-basis: 100% }
   .mac { max-width: 95vw; height: 338px }
@@ -520,7 +563,7 @@ footer nav { gap: 24px; font-size: 14px }
   header nav { display: none }
   /* A phone visitor gets the iPhone app first. */
   .platforms { grid-template-columns: 100%; gap: 44px }
-  .for-iphone { order: -1 }
+  .for-iphone, .start-iphone { order: -1 }
   .platforms .cta { width: 100%; justify-content: center }
   .for-iphone .cta, .for-iphone a.cta:hover { background: var(--volt); color: var(--ink); box-shadow: none }
   .for-mac .cta, .for-mac a.cta:hover { background: none; color: inherit; box-shadow: inset 0 0 0 1px #ffffff70 }

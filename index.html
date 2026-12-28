@@ -193,7 +193,7 @@
       <p>Keep your Mac awake for up to four hours, or until you switch it off.</p>
       <dl>
         <div><dt>Wi-Fi drops?</dt><dd>Your Mac can join your iPhone’s hotspot by itself.</dd></div>
-        <div><dt>Running a local model?</dt><dd>Give the GPU more of your Mac’s memory.</dd></div>
+        <div><dt>Running a local model?</dt><dd>Give the GPU more of your Mac’s memory. Shown on Apple silicon Macs with 16 GB or more; Intel and 8 GB Macs still get everything else.</dd></div>
       </dl>
     </div>
     <div class="stage">
@@ -256,7 +256,7 @@
   <section id="iphone" aria-labelledby="iphone-title">
     <div class="iphone-copy">
       <h2 id="iphone-title">Walk away<span>.</span></h2>
-      <p>Your limits come with you. The Mac sends them to your iPhone through iCloud.</p>
+      <p>Your limits come with you. Sign in with ChatGPT on iPhone for Codex without a Mac, or sync Claude Code, Antigravity and Keep Awake from your Mac through iCloud.</p>
     </div>
     <div class="phone-views" role="group" aria-label="Choose a screen">
       <button data-view="lock" aria-pressed="true" disabled><b>Lock Screen</b><small>One glance, no unlocking.</small></button>
@@ -275,7 +275,7 @@
   <section id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">It never reads your chats<span>.</span></h2>
     <div>
-      <p>Espresso checks usage on your Mac. It reads your account email and limits, and checks go straight to each AI’s own service. It never reads chats, project files, or passwords.</p>
+      <p>Espresso checks usage on your Mac, and on your iPhone when you sign in with ChatGPT for Codex. It reads your account email and limits, and checks go straight to each AI’s own service. It never reads chats, project files, or passwords.</p>
       <p>Account aliases, limits and reset times sync to your iPhone through your private iCloud database. Sign-in tokens and email addresses stay out of that sync.</p>
       <a class="more" href="privacy.html">Read the privacy details</a>
     </div>
@@ -291,16 +291,38 @@
       </div>
       <div class="for-iphone">
         <h3>iPhone</h3>
-        <p>Free beta · iOS 26 or later · Needs Espresso on your Mac</p>
+        <p>Free beta · iOS 26 or later · Works without a Mac for Codex</p>
         <a id="phone-download" class="cta" href="https://testflight.apple.com/join/pEN3HvB5">Join on TestFlight <svg class="icon" aria-hidden="true"><use href="#ic-out"/></svg></a>
       </div>
     </div>
     <ul class="reqs" aria-label="Requirements">
-      <li><strong>Claude</strong> needs Claude Code or the Claude app.</li>
-      <li><strong>Antigravity</strong> needs its command-line tool or the Gemini app.</li>
-      <li><strong>Codex</strong> signs in through the browser, with nothing to install.</li>
+      <li><strong>Claude Code and Antigravity</strong> are read through their own tools on your Mac, which must be installed and signed in.</li>
+      <li><strong>Codex</strong> signs in with a ChatGPT account inside Espresso, on Mac or iPhone.</li>
+      <li><strong>Extra GPU memory</strong> needs an Apple silicon Mac with 16 GB or more. Intel and 8 GB Macs still get everything else.</li>
     </ul>
     <p class="update-note">Have 0.1 (16)? Download once more. After that, Espresso updates itself.</p>
+  </section>
+
+  <section id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Get started<span>.</span></h2>
+    <div class="start-grid">
+      <div class="start-mac">
+        <h3>Mac</h3>
+        <ol class="start-steps">
+          <li><strong>Drag to Applications.</strong> Open the download and move Espresso into your Applications folder.</li>
+          <li><strong>Open it and pick accounts.</strong> Launch Espresso and choose the accounts it finds on your Mac.</li>
+          <li><strong>Connect your tools.</strong> Keep Claude Code and Antigravity installed and signed in on your Mac, or sign in to Codex with a ChatGPT account inside Espresso.</li>
+        </ol>
+      </div>
+      <div class="start-iphone">
+        <h3>iPhone</h3>
+        <ol class="start-steps">
+          <li><strong>Install on TestFlight.</strong> Open the TestFlight link on an iPhone running iOS 26 or later.</li>
+          <li><strong>Use Codex without a Mac.</strong> Tap Sign In with ChatGPT on your iPhone to check Codex limits directly.</li>
+          <li><strong>Add Claude Code, Antigravity and Keep Awake.</strong> Run Espresso on a Mac signed in to the same iCloud account.</li>
+        </ol>
+      </div>
+    </div>
   </section>
 </main>
 <footer>

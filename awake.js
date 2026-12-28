@@ -133,14 +133,12 @@ function setupAwake() {
 
   // Unified animated state driven by a single requestAnimationFrame loop.
   const initTime = left();
-  const sValue = { x: initTime ? total : 0, v: 0 };
-  const sStart = { x: initTime ? total - initTime : 0, v: 0 };
+  const sValue = { x: initTime, v: 0 };
   const sOpacity = { x: initTime ? 1 : 0, v: 0 };
   const sPower = { x: initTime / 240, v: 0 };
   const sOn = { x: initTime ? 1 : 0, v: 0 };
 
   let targetValue = sValue.x;
-  let targetStart = sStart.x;
   let targetOpacity = sOpacity.x;
   let targetPower = sPower.x;
   let targetOn = sOn.x;
@@ -190,18 +188,15 @@ function setupAwake() {
 
   function renderDial() {
     const val = Math.max(0, Math.min(240, sValue.x));
-    const st = Math.max(0, Math.min(val, sStart.x));
-    const len = Math.max(0, val - st);
     const op = Math.max(0, Math.min(1, sOpacity.x));
 
     knob.style.transform = `rotate(${(val * 0.75).toFixed(3)}deg)`;
-    fill.style.strokeDasharray = `${len.toFixed(3)} 241`;
-    fill.style.strokeDashoffset = `${(-st).toFixed(3)}`;
+    fill.style.strokeDasharray = `${val.toFixed(3)} 241`;
     fill.style.opacity = op.toFixed(3);
 
     for (let i = 0; i < marks.length; i++) {
       const m = i * 15;
-      const lit = len > 0.5 && m >= st - 0.5 && m <= val + 0.5;
+      const lit = val > 0.5 && m <= val + 0.5;
       if (lit !== markLit[i]) {
         markLit[i] = lit;
         marks[i].classList.toggle('lit', lit);
@@ -213,7 +208,7 @@ function setupAwake() {
     readout.hidden = showInfinity;
     if (!showInfinity) {
       const active = drag !== null || targetOn > 0;
-      const mins = Math.round(len);
+      const mins = Math.round(val);
       const isOff = !active && mins < 1;
       const html = isOff ? 'No Timer' : formatReadout(Math.max(1, mins));
       const rKey = (isOff ? '0:' : '1:') + html;
@@ -230,7 +225,6 @@ function setupAwake() {
 
   function snapToTargets() {
     sValue.x = targetValue; sValue.v = 0;
-    sStart.x = targetStart; sStart.v = 0;
     sOpacity.x = targetOpacity; sOpacity.v = 0;
     sPower.x = targetPower; sPower.v = 0;
     sOn.x = targetOn; sOn.v = 0;
@@ -273,13 +267,11 @@ function setupAwake() {
     if (drag !== null && dragRaw !== null) {
       // Follow pointer directly while dragging; smoothly raise wave if starting from off.
       sValue.x = dragRaw; sValue.v = 0;
-      sStart.x = 0; sStart.v = 0;
       sOpacity.x = 1; sOpacity.v = 0;
       sPower.x = dragRaw / 240; sPower.v = 0;
       if (spring(sOn, 1, dt, 18, 0.002, 0.01)) moving = true;
     } else {
       if (spring(sValue, targetValue, dt, 18, 0.08, 0.4)) moving = true;
-      if (spring(sStart, targetStart, dt, 18, 0.08, 0.4)) moving = true;
       if (spring(sOpacity, targetOpacity, dt, 18, 0.004, 0.02)) moving = true;
       if (spring(sPower, targetPower, dt, 18, 0.002, 0.01)) moving = true;
       if (spring(sOn, targetOn, dt, 18, 0.002, 0.01)) moving = true;
@@ -426,13 +418,10 @@ function setupAwake() {
     $('#mini-dial').classList.toggle('timed', !!time);
     endless.setAttribute('aria-pressed', infinite);
 
-    const value = time ? total : 0;
-    const start = value - time;
     arc.setAttribute('aria-valuenow', time);
     arc.setAttribute('aria-valuetext', time ? countdown(time) + ' remaining' : status);
 
-    targetValue = value;
-    targetStart = start;
+    targetValue = time;
     targetOpacity = time ? 1 : 0;
     targetPower = on ? (infinite ? 1 : time / 240) : 0;
     targetOn = on ? 1 : 0;
