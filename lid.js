@@ -106,7 +106,7 @@
       section.dataset.state = state;
       if (stateEl && stateEl.textContent !== label) stateEl.textContent = label;
     }
-    const sub = allow ? 'Keeps going when you close it' : 'Sleeps when you close it';
+    const sub = allow ? 'Turns off at 15% battery' : 'Sleeps when you close it';
     if (subEl && subEl.textContent !== sub) subEl.textContent = sub;
     const txt = `Building… ${step} of ${TOTAL}`;
     if (progressEl && progressEl.textContent !== txt) progressEl.textContent = txt;

@@ -44,11 +44,12 @@
   gap: 12px;
 }
 
+#closed .eyebrow { margin: 0 }
 #closed .closed-copy h2 {
   font-size: clamp(36px, 4.6vw, 72px);
   line-height: 1.02;
-  letter-spacing: -.042em;
-  font-weight: 570;
+  letter-spacing: -.038em;
+  font-weight: 620;
   color: #f5f5f1;
 }
 
@@ -57,9 +58,9 @@
 /* The promise lights up once the lid is shut and the work is still going. */
 #closed .closed-copy em { font-style: normal; transition: color .5s ease }
 #closed .closed-copy em span { transition: color .5s ease }
-#closed.closed-js:is([data-state="open"], [data-state="asleep"]) .closed-copy :is(em, em span) { color: #6d7074 }
+#closed.closed-js:is([data-state="open"], [data-state="asleep"]) .closed-copy :is(em, em span) { color: #898c92 }
 
-#closed .closed-copy p {
+#closed .closed-copy p:not(.eyebrow) {
   font-size: clamp(16px, 1.3vw, 20px);
   line-height: 1.42;
   color: var(--muted);
@@ -195,7 +196,7 @@
   #closed .closed-sticky { gap: 10px; padding: 24px 0 24px }
   #closed .closed-copy { gap: 8px }
   #closed .closed-copy h2 { font-size: clamp(36px, 11vw, 60px) }
-  #closed .closed-copy p { font-size: 15px; max-width: 340px }
+  #closed .closed-copy p:not(.eyebrow) { font-size: 15px; max-width: 340px }
   #closed .closed-control { min-height: 60px; padding: 12px 14px }
 }
 
@@ -211,7 +212,7 @@
   #closed .closed-copy { gap: 2px }
   #closed .closed-copy h2 { font-size: clamp(22px, 3.2vw, 30px) }
   #closed .closed-copy h2 br { display: none }
-  #closed .closed-copy p { font-size: 13px; max-width: 620px }
+  #closed .closed-copy p:not(.eyebrow) { font-size: 13px; max-width: 620px }
   #closed .closed-stage { min-height: 140px }
 
   #closed .closed-dock {

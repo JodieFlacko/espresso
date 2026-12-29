@@ -1,26 +1,34 @@
 /* A working iPhone. Drawn at 402 × 874, the size of a real screen, then zoomed. Measures follow the SwiftUI views in iPhone/. */
 #iphone {
   display: grid;
-  grid-template: "copy phone" 1fr "views phone" auto "after phone" 1fr / 44% 56%;
+  grid-template: "copy phone" 1fr "views phone" auto "after phone" 1fr / 47% 53%;
+  align-content: center;
   padding: clamp(64px, 6vw, 110px) var(--pad);
   border-top: 1px solid var(--rule);
-  background: #101112;
+  background: radial-gradient(ellipse 32% 55% at 73% 50%, #1a2511, transparent), var(--ink);
   overflow: clip;
 }
 .iphone-copy { grid-area: copy; align-self: end }
 .iphone-copy p { max-width: min(100% - 36px, 430px) }
-.phone-views { grid-area: views; margin-top: 34px; max-width: 455px; border-top: 1px solid var(--rule) }
+.phone-views { grid-area: views; margin-top: 26px; max-width: 455px; border-top: 1px solid var(--rule) }
 .phone-views button {
   display: block;
   width: 100%;
-  padding: 15px 0;
+  padding: 16px 0;
+  position: relative;
   border-bottom: 1px solid var(--rule);
   text-align: left;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.4;
 }
-.phone-views b { display: block; font-size: 17px; font-weight: 560 }
+.phone-views b { display: block; font-size: 18px; font-weight: 560 }
+.phone-views small { font-size: 15px }
+@media (min-width: 881px) {
+  .phone-views button::after { content: "›"; position: absolute; right: 6px; top: 50%; font-size: 22px; color: var(--volt); opacity: 0; transform: translate(-8px,-50%); transition: opacity .3s, transform .3s }
+  .phone-views button[aria-pressed=true]::after { opacity: 1; transform: translate(0,-50%) }
+  .phone-views button { padding-right: 28px }
+}
 .phone-views button:hover b { color: #f5f5f1 }
 .phone-views [aria-pressed=true] b { color: var(--volt) }
 .phone-after { grid-area: after; margin-top: 18px; max-width: 455px }
@@ -52,7 +60,7 @@
   user-select: none;
   contain: strict;
 }
-.screen > img { width: 100%; height: auto; margin-top: 90px }
+.screen > img { width: 100%; height: auto }
 .screen button { display: block; padding: 0; color: inherit; font: inherit; text-align: left; border-radius: 12px }
 .screen .icon { display: block }
 .island { position: absolute; z-index: 5; top: 13px; left: 50%; width: 124px; height: 36px; transform: translateX(-50%); border-radius: 20px; background: #000; pointer-events: none; transition: width .5s cubic-bezier(.3, 1.4, .5, 1) }
@@ -81,6 +89,7 @@
 .status svg:first-of-type { margin-left: auto }
 .screen .home-bar { bottom: 0; height: 70px; border-radius: 0 0 62px 62px }
 .screen[data-view=lock] .home-bar { height: 150px }
+.screen[data-view=app] .home-bar { height: 42px }
 .home-bar::after { content: ""; position: absolute; left: 129px; right: 129px; bottom: 8px; height: 5px; border-radius: 3px; background: #fff }
 
 /* Pressing. The pointer becomes a fingertip, as in Apple's simulator. */
@@ -129,7 +138,7 @@
 .overview button { width: 100%; height: 40px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; border-radius: 6px }
 .overview button > .icon { font-size: 18px }
 .name { font-weight: 600; line-height: 18px; margin-right: auto }
-.screen .name small, .card small { display: block; padding: 0; font-size: 11px; line-height: 13px; font-weight: 400; color: #ebebf599 }
+.screen .name small { display: block; padding: 0; font-size: 11px; line-height: 13px; font-weight: 400; color: #ebebf599 }
 .col { width: 64px; text-align: center; font-variant-numeric: tabular-nums }
 .col + .col { margin-left: 8px }
 .col b { display: block; font-weight: 600; line-height: 19px }
@@ -158,7 +167,7 @@
 .screen .launch { position: absolute; top: 283px; left: 254px; width: 74px; text-align: center; font-size: 12px; font-weight: 500 }
 .launch img { display: block; width: 64px; height: 64px; margin: 0 5px 5px }
 
-/* The app: one card per account */
+/* App summary and account detail, measured against design/iphone-v2. */
 .list { position: absolute; inset: 0 }
 .app h3 { transform-origin: 0 100%; position: absolute; top: 118px; left: 20px; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .01em }
 .screen .more-dots { position: absolute; top: 62px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: #1f1f20; box-shadow: inset 0 0 0 1px #ffffff1c; display: flex; align-items: center; justify-content: center; gap: 3.5px }
@@ -169,33 +178,67 @@ a.menu:hover { color: inherit }
 .spinner { position: absolute; top: 122px; left: 187px; width: 28px; height: 28px; stroke: #ebebf599; stroke-width: 2.6; stroke-linecap: round }
 .spinner.busy { animation: petals .8s steps(8) infinite }
 @keyframes petals { to { transform: rotate(360deg) } }
-.cards { position: absolute; top: 174px; left: 16px; right: 16px }
-.card { margin-bottom: 12px; padding: 17px 16px 15px; border-radius: 26px; background: #1c1c1e; transition: background .35s }
-.card.opened { background: #3a3a3f }
-.card .who { display: flex; gap: 10px; min-height: 24px; font-size: 17px; font-weight: 600; line-height: 22px }
-.card .who .icon { font-size: 24px }
-.card small { font-size: 15px; line-height: 20px }
-.card .cols { display: flex; gap: 24px; margin-top: 11px }
-.card .col { flex: 1; width: auto; margin: 0; text-align: left }
-.card .col em { font: 400 15px/20px system-ui }
-.card .col b { font-size: 28px; line-height: 33px }
-.card .bar-line { height: 6px; margin: 4px 0 7px }
-.card .col u { font-size: 13px; line-height: 17px; margin: 0 }
-.cards > p { max-width: none; margin: 2px 16px; font-size: 13px; line-height: 17px; letter-spacing: 0; color: #ebebf599 }
+.phone-mac, .screen .card { border-radius: 26px; background: #1c1c1e; overflow: hidden }
+.phone-mac { position: absolute; top: 171px; left: 16px; right: 16px; padding: 0 16px 16px }
+.phone-mac img { display: block; width: calc(100% + 32px); height: 134px; object-fit: contain; margin: 0 -16px 8px; transition: filter .45s }
+.phone-mac:has([aria-pressed=false]) img { filter: grayscale(1) brightness(.6) }
+.machine, .summary b { font-size: 22px; font-weight: 670; letter-spacing: -.025em }
+.machine { display: flex; align-items: center; justify-content: space-between }
+.machine span, .summary span, .card .period, .card .week { font-size: 15px; font-weight: 440; color: #ebebf599; letter-spacing: 0 }
+.machine i { display: inline-block; vertical-align: middle; width: 23px; height: 12px; border: 1px solid; border-radius: 4px; background: linear-gradient(90deg, currentColor 82%, transparent 82%) content-box; padding: 1px }
+.machine-status { font-size: 17px }
+.screen .phone-power { width: 100%; margin-top: 12px; padding: 0 18px; height: 52px; border-radius: 26px; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; background: #ffffff19; transition: background .3s, color .3s }
+.phone-power .icon { font-size: 21px }
+.phone-power span { margin-left: auto; font-weight: 400 }
+.phone-power[aria-pressed=true] { color: #111; background: #95f01d }
+.summary { position: absolute; top: 462px; left: 20px; display: grid; gap: 2px }
+.cards { position: absolute; top: 524px; left: 16px; right: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px }
+.screen .card { display: grid; padding: 13px 15px; gap: 8px 11px; grid-template-columns: 56px 1fr; align-items: center; transition: background .25s }
+.card:active { background: #3a3a3f }
+.card .who { grid-column: span 2; display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600 }
+.card .who .icon { font-size: 18px }
+.balance { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; font-variant-numeric: tabular-nums }
+.balance svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #30d158; stroke-width: 6; stroke-linecap: round }
+.balance svg circle:first-child { opacity: .23 }
+.balance svg circle:last-child { transition: stroke-dasharray .26s }
+.balance[data-state=low] svg { stroke: #ff922b }
+.balance[data-state=critical] svg { stroke: #ff453a }
+.balance[data-state=waiting] svg { stroke: #999 }
+.balance b { font-weight: 590 }
+.card .period, .card .period small, .card .week { font-size: 13px }
+.card .period small { display: block; margin-top: 3px; white-space: nowrap }
+.card .week { grid-column: span 2 }
+.week b { float: right; color: #fff; font-weight: 550 }
+.card .bar-line { height: 5px; margin-top: 4px }
+.account-page { position: absolute; z-index: 1; inset: 0; background: #000; padding: 62px 16px; animation: open .3s var(--ease) }
+.screen .account-back { width: 44px; height: 44px; background: #1f1f20; border-radius: 50%; font-size: 34px; text-align: center; line-height: 1 }
+.account-page strong { display: block; text-align: center; font-size: 23px; margin-top: -35px }
+.account-page .balance { width: 168px; margin: 70px auto 42px; font-size: 38px }
+.account-page .cols { display: flex; gap: 12px }
+.account-page .col { flex: 1; padding: 16px 8px; border-radius: 22px; background: #1c1c1e; margin: 0 }
+.account-page .col em, .account-page .col u { font-size: 14px; line-height: 1.3 }
+.account-page .col b { font-size: 30px; line-height: 1.4 }
+.account-page .col i { margin: 5px 5px 10px; height: 6px }
+.screen .remind { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 17px; background: #1c1c1e; border-radius: 22px; font-size: 17px; margin-top: 28px }
+.remind i { width: 48px; background: #414145; padding: 3px; border-radius: 22px }
+.remind i::before { content: ""; display: block; background: white; width: 24px; height: 20px; border-radius: 20px; transition: transform .24s }
+.remind[aria-checked=true] i { background: #30d158 }
+.remind[aria-checked=true] i::before { transform: translateX(18px) }
+.account-page p { margin: 10px 16px; font-size: 14px }
 
 @media (min-width: 881px) and (max-width: 1150px), (min-width: 881px) and (max-height: 820px) { .phone-demo { --z: .76 } }
 @media (min-width: 1700px) and (min-height: 1000px) { .phone-demo { --z: .98 } }
 /* On small screens the choices become one row, right above the phone they change. */
 @media (max-width: 880px) {
-  #iphone { grid-template: "copy" "views" "phone" "after" / 100% }
+  #iphone { grid-template: "copy" "views" "phone" "after" / 100%; background: radial-gradient(ellipse 65% 42% at 50% 60%, #1a2511, transparent), var(--ink) }
   .iphone-copy, .phone-after { text-align: center; justify-self: center }
   .iphone-copy p { max-width: 400px; margin-inline: auto }
   .phone-views { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 440px; margin: 28px auto; padding: 3px; border: 0; border-radius: 26px; background: #ffffff14 }
   .phone-views button { min-height: 44px; padding: 0; border: 0; border-radius: 23px; text-align: center }
-  .phone-views b { font-size: 15px; color: #f5f5f1 }
+  .phone-views b { font-size: clamp(12px, 3.8vw, 15px); color: #f5f5f1 }
   .phone-views small { display: none }
   .phone-views [aria-pressed=true] { background: #ffffff26 }
-  .phone-demo { --z: .82 }
+  .phone-demo { --z: .79 }
   .phone-after { margin-top: 30px }
 }
 @media (max-width: 380px) { .phone-demo { --z: .66 } }

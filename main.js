@@ -13,7 +13,10 @@ const rows = $$('.row');
 const thread = $('#thread');
 const send = $('#send');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const canvas = $('canvas');
+const demoSection = $('#demo');
+const dial = $('.dial');
+const canvas = dial.querySelector('canvas');
+const needle = $('.needle');
 const level = $('.level b');
 const ctx = canvas.getContext('2d');
 
@@ -51,7 +54,7 @@ let frame = 0;
 // A Mac reading expires at the reset, then a new sample arrives after a short gap.
 const exhausted = 660;
 const due = 850;
-const refreshed = 940;
+const refreshed = 883;
 const end = 1000;
 
 function elapsed() {
@@ -66,7 +69,13 @@ function spend(fraction) {
 function exactShort(index) {
   const base = accounts[index];
   const mins = base.minutes - elapsed();
-  if (mins <= 0) return index === target && progress < refreshed ? null : 100;
+  if (mins <= 0) {
+    if (index !== target) return 100;
+    if (progress < refreshed) return null;
+    // The sample arrives as a single number. Only the artwork fills gradually.
+    const fill = (progress - refreshed) / (end - refreshed);
+    return 100 * fill * fill * (3 - 2 * fill);
+  }
   if (index !== target) return base.short;
   const fraction = Math.min(progress / exhausted, 1);
   const spent = base.short ? spend(fraction) : 0;
@@ -146,10 +155,11 @@ function limit(column, value, minutes) {
   text(column.querySelector('b'), label);
   text(column.querySelector('small'), value === null ? '' : countdown(minutes));
   bar.style.visibility = value === null ? 'hidden' : '';
-  const level = value ? 'max(3px, ' + value + '%)' : '0%';
-  bar.style.setProperty('--level', level);
+  const level = value ? Math.max(.05, value / 100) : 0;
+  if (bar.style.getPropertyValue('--level') !== String(level)) bar.style.setProperty('--level', level);
   const warning = parseInt($('#warning').value, 10);
-  bar.className = value <= 10 ? 'critical' : value < warning ? 'low' : '';
+  const state = value <= 10 ? 'critical' : value < warning ? 'low' : '';
+  if (bar.className !== state) bar.className = state;
   return value === null ? 'waiting for update' : label + ' left, resets in ' + countdown(minutes);
 }
 
@@ -194,26 +204,26 @@ const periods = providers.map(name => {
 });
 
 function updatePanel() {
-  // The actual menu item uses the lowest chosen reading, falling back to weekly
-  // when the chosen 5-hour reading is missing. The large dial follows the demo account.
+  // A spent week blocks the account without replacing its real 5-Hour balance.
+  // Ignore a missing reading until that limit returns, as AccountStore.menuReading does.
   awake.sync(581 + offset + elapsed());
   const source = $('#source').selectedIndex;
   const active = source ? [selected[source - 1]] : selected;
   const current = active.map(index => {
     const r = reading(index);
-    const week = periods[r.provider].selectedIndex || r.short === null;
+    const week = periods[r.provider].selectedIndex || r.weekly === 0;
     return { ...r, value: week ? r.weekly : r.short, period: week ? 'Weekly' : '5-Hour' };
-  }).reduce((a,b) => a.value <= b.value ? a : b);
-  const {value: lowest, period} = current;
-  const label = [providers[current.provider], current.alias, period, lowest + '% left'].join(' · ');
+  }).filter(r => r.value !== null).sort((a, b) => a.value - b.value)[0];
+  const lowest = current?.value;
+  const label = current ? [providers[current.provider], current.alias, current.period, lowest + '% left'].join(' · ') : 'Updating…';
   statusButton.title = label;
   const arc = $('#status circle:last-child');
   arc.style.visibility = lowest ? '' : 'hidden';
-  arc.setAttribute('stroke-dasharray', lowest + ' 100');
-  text($('#status span'), lowest + '%');
+  arc.setAttribute('stroke-dasharray', (lowest || 0) + ' 100');
+  text($('#status span'), current ? lowest + '%' : '—');
   statusButton.setAttribute('aria-label', 'Espresso menu bar panel, ' + label + (awake.combined() ? ', Keep Awake is on' : ''));
   text($('#clock'), timeOfDay());
-  document.dispatchEvent(new Event('usage')); // the iPhone shows these numbers too
+  document.dispatchEvent(new Event('usage'));
 
   for (const row of rows) {
     if (row.hidden) continue;
@@ -257,7 +267,7 @@ const chats = [
     ['Nothing.', 'I’ve restored the backup.']
   ]
 ];
-// Scripts play in turn. A chat opens with two exchanges already on screen.
+// Scripts play in turn. A chat opens with one exchange already on screen.
 let chatIndex;
 let line;
 let history;
@@ -269,8 +279,8 @@ function exchange(i) {
 }
 function openChat(index) {
   chatIndex = index;
-  line = 2;
-  history = [0, 1].flatMap(exchange);
+  line = 1;
+  history = exchange(0);
 }
 
 // The limit always arrives after a punchline, with at least three prompts to get there.
@@ -288,7 +298,7 @@ function transcript() {
   const count = sent();
   for (let i = 0; i < count; i++) messages.push(...exchange(line + i));
   if (frame && goal <= exhausted) messages.push(['user', script(line + count)[0]], ['typing', '']);
-  if (!reading(target).short || progress >= refreshed) {
+  if (progress >= exhausted || !accounts[target].short) {
     messages.push(['event', 'You’ve hit your limit. It resets at ' + resetTime() + '.']);
   }
   if (progress >= refreshed) messages.push(['event', 'It’s ' + resetTime() + '. Your limit has reset.']);
@@ -298,16 +308,13 @@ function transcript() {
 function converse(r) {
   const name = providers[r.provider];
   const messages = transcript();
-  const spent = !r.short;
+  const spent = !r.short || (frame && goal === end);
   const prompt = spent ? 'Skip to reset' : script(line + sent())[0];
-  const key = JSON.stringify([messages, prompt, !!frame, name, r.alias]);
-  if (send.dataset.key === key) return;
-  send.dataset.key = key;
-
   // Only touch messages that changed, so the rest of the thread can glide up.
   let same = 0;
   while (same < shown.length && String(shown[same]) === String(messages[same])) same++;
-  const live = same && messages.length > same && !dragging;
+  const live = same > 0 && messages.length > same && !dragging && !reduced.matches && demoInView;
+  const previousTop = live ? thread.scrollTop : 0;
   while (thread.children.length > same) thread.lastChild.remove();
   for (const [kind, value] of messages.slice(same)) {
     const message = document.createElement('div');
@@ -320,34 +327,36 @@ function converse(r) {
     thread.append(message);
   }
   if (same < messages.length || same < shown.length) {
-    thread.scrollTo({ top: thread.scrollHeight, behavior: live && !reduced.matches ? 'smooth' : 'instant' });
+    // Set the final scroll position once. Translate existing bubbles from where
+    // they were so rapid clicks never queue competing smooth scrolls.
+    thread.scrollTop = thread.scrollHeight;
+    const shift = thread.scrollTop - previousTop;
+    if (live && shift > 0) {
+      for (let i = Math.max(0, same - 3); i < same; i++) {
+        const el = thread.children[i];
+        el.animate([{ transform: 'translateY(' + shift + 'px)' }, { transform: 'none' }],
+          { duration: 380, easing: 'cubic-bezier(.22,.72,.15,1)' });
+      }
+    }
   }
   shown = messages;
 
   const field = $('#send b');
-  text($('#send small span'), name + ' · ' + r.alias);
+  text($('#speaker'), name + ' · ' + r.alias);
+  $('.chat-heading use').setAttribute('href', '#' + name.toLowerCase());
   send.classList.toggle('busy', !!frame);
   send.classList.toggle('waiting', spent && !frame);
-  if (frame) field.textContent = spent ? 'Waiting for the reset…' : 'Message ' + name + '…';
-  else if (spent || !live) text(field, prompt);
-  else if (field.textContent !== prompt) {
-    // The next prompt types itself once the reply has landed.
-    field.replaceChildren(...[...prompt].map((letter, i) => {
-      const span = document.createElement('span');
-      span.textContent = letter;
-      span.style.animationDelay = 650 + i * 24 + 'ms';
-      return span;
-    }));
-  }
+  field.classList.toggle('next', live && !frame);
+  text(field, frame ? (spent ? 'Waiting for the reset…' : 'Message ' + name + '…') : prompt);
   send.setAttribute('aria-label', frame ? 'Skip ahead' : spent ? prompt : 'Send: ' + prompt);
 }
 
 let lastConverseKey = '';
 let lastPanelKey = '';
 
-function update(animating = false) {
+function update(animating = false, carry = 0) {
   const r = reading(target);
-  const raw = exactShort(target) ?? 0;
+  const raw = (exactShort(target) ?? 0) + carry;
 
   const cKey = [target, line, sent(), !r.short, progress >= refreshed, !!frame].join('/');
   if (!animating || cKey !== lastConverseKey) {
@@ -363,14 +372,12 @@ function update(animating = false) {
       r.short ? 'left · resets in ' + countdown(r.minutes) : 'Resets at ' + resetTime());
   }
 
-  if (animating && !intro && Math.abs(raw - (lastValue ?? raw)) <= 40) {
+  if (animating || dragging) {
     cancelAnimationFrame(motion);
     motion = 0;
     destination = raw;
-    draw(raw);
-  } else {
-    setDial(raw);
-  }
+    if (demoInView) draw(raw);
+  } else setDial(raw);
 }
 
 function announce() {
@@ -382,6 +389,7 @@ function announce() {
 function seek(value) {
   cancelAnimationFrame(frame);
   frame = 0;
+  demoSection.classList.remove('draining');
   progress = Math.max(0, Math.min(end, value));
   update();
 }
@@ -391,23 +399,28 @@ function settle() {
   if (!frame) return;
   seek(goal);
   announce();
+  if (goal === end) document.dispatchEvent(new Event('limit-reset'));
 }
 
 function glide(to, length) {
   const from = progress;
   const start = performance.now();
+  // Sending during the arrival or a switch should pick up the moving ring.
+  const carry = motion ? lastValue - destination : 0;
   goal = to;
+  demoSection.classList.add('draining');
   function tick(now) {
     if (reduced.matches) return settle();
     const t = Math.max(0, (now - start) / length);
     if (t >= 1) return settle();
-    progress = from + (to - from) * t * t * (3 - 2 * t);
+    // Keep enough of the reset animation for the refill itself.
+    progress = from + (to - from) * (to === end ? t : t * t * (3 - 2 * t));
     frame = requestAnimationFrame(tick);
-    update(true);
+    update(true, carry * Math.max(0, 1 - t * 3) ** 3);
   }
   frame = requestAnimationFrame(tick);
-  if (reduced.matches) settle();
-  else update(false);
+  if (reduced.matches || document.hidden) settle();
+  else update();
 }
 
 function followTarget() {
@@ -422,24 +435,27 @@ function followTarget() {
 send.onclick = () => {
   if (frame) return settle();
   followTarget();
-  if (!reading(target).short) return glide(end, 1500);
+  if (!reading(target).short) return glide(end, 1250);
   if (progress >= refreshed) commit();
-  glide((sent() + 1) / turns() * exhausted, 1200);
+  glide((sent() + 1) / turns() * exhausted, 1050);
 };
 
 // The pointer can also scrub the illuminated arc, and the chat follows.
 let dragging = false;
+let scrubFrame = 0;
 function scrubArc(event) {
   const rect = canvas.getBoundingClientRect();
   const x = event.clientX - rect.left - rect.width / 2;
   const y = rect.top + rect.height / 2 - event.clientY;
   const radius = Math.hypot(x, y) / rect.width;
   if (!dragging && (radius < .31 || radius > .49)) return;
-  dragging = true;
-  if (event.type !== 'pointerup') canvas.setPointerCapture(event.pointerId);
+  if (!dragging) {
+    dragging = true;
+    followTarget();
+    if (event.type !== 'pointerup') canvas.setPointerCapture(event.pointerId);
+  }
   const fraction = (Math.atan2(x, y) / (Math.PI * 2) + 1) % 1;
   const spent = Math.max(0, 1 - fraction * 100 / Math.max(1, accounts[target].short));
-  followTarget();
   // Invert spend() so the end of the lit arc stays under the pointer.
   seek(exhausted * (1.32 - Math.sqrt(1.32 ** 2 - 1.28 * spent)) / .64);
 }
@@ -452,18 +468,30 @@ canvas.onpointerdown = event => {
   else scrubArc(event);
 };
 canvas.onpointerup = event => {
-  if (touchStart !== undefined && !dragging) {
+  cancelAnimationFrame(scrubFrame);
+  if (dragging || touchStart !== undefined) {
     scrubArc(event);
     dragging = false;
   }
   touchStart = undefined;
 };
-canvas.onpointercancel = () => { touchStart = undefined; };
+canvas.onpointercancel = () => {
+  cancelAnimationFrame(scrubFrame);
+  dragging = false;
+  touchStart = undefined;
+};
 canvas.onpointermove = event => {
   if (!event.isPrimary) return;
-  if (dragging || (touchStart !== undefined && Math.abs(event.clientX - touchStart) > 10)) scrubArc(event);
+  if (dragging || (touchStart !== undefined && Math.abs(event.clientX - touchStart) > 10)) {
+    cancelAnimationFrame(scrubFrame);
+    scrubFrame = requestAnimationFrame(() => scrubArc(event));
+  }
 };
-canvas.onlostpointercapture = () => { dragging = false; announce(); };
+canvas.onlostpointercapture = () => {
+  cancelAnimationFrame(scrubFrame);
+  dragging = false;
+  announce();
+};
 
 let lastValue;
 let destination;
@@ -477,14 +505,14 @@ function setDial(value) {
   cancelAnimationFrame(motion);
   motion = 0;
   const from = intro ? 0 : lastValue;
-  const length = intro ? 1500 : Math.abs(value - from) > 40 ? 360 : 180;
+  const length = intro ? 1250 : Math.abs(value - from) > 40 ? 530 : 260;
   if (from === undefined || !ctx || dragging || reduced.matches || !demoInView || Math.abs(value - from) <= 0.5) {
     intro = false;
     draw(value);
     return;
   }
   draw(from);
-  const start = performance.now() + (intro ? 150 : 0);
+  const start = performance.now() + (intro ? 65 : 0);
   intro = false;
   function advance(now) {
     if (document.hidden || !demoInView || reduced.matches) {
@@ -493,7 +521,7 @@ function setDial(value) {
       return;
     }
     const t = Math.max(0, Math.min(1, (now - start) / length));
-    draw(value + (from - value) * (1 - t) ** 3);
+    draw(from + (value - from) * (1 - (1 - t) ** 3 * (1 + 3 * t)));
     if (t < 1) motion = requestAnimationFrame(advance);
     else motion = 0;
   }
@@ -503,17 +531,13 @@ function setDial(value) {
 const wide = matchMedia('(min-width: 1150px) and (min-height: 870px)');
 const turn = Math.PI * 2;
 let ringVanes = null;
-let ringOnLayer = null;
-let ringOffLayer = null;
-let ringWideState = null;
-
 function buildVanes() {
   if (ringVanes) return;
   ringVanes = [];
   for (let i = 0; i < 200; i++) {
     const a = turn * i / 200;
     const twist = Math.sin(3 * a + .4);
-    const x = 34 * twist;
+    const x = 41 * twist;
     const y = -361 + 11 * twist;
     const fillPath = new Path2D();
     fillPath.moveTo(-2, -268);
@@ -525,21 +549,26 @@ function buildVanes() {
     strokePath.moveTo(-2, -268);
     strokePath.lineTo(x - 3.6, y);
     strokePath.lineTo(x + 3.6, y);
+    // A ridge of light moves along the fins instead of a flat neon arc.
+    const ridge = .56 + .23 * Math.cos(a * 2 - .8);
     const onGrad = ctx.createLinearGradient(0, -267, x, y);
-    onGrad.addColorStop(0, '#457203');
-    onGrad.addColorStop(.52, '#9ae521');
-    onGrad.addColorStop(1, '#d4ff79');
+    onGrad.addColorStop(0, '#314700');
+    onGrad.addColorStop(.21, '#78b708');
+    onGrad.addColorStop(ridge, '#cbff50');
+    onGrad.addColorStop(.92, '#aaff17');
+    onGrad.addColorStop(1, '#f1ffb0');
     const offGrad = ctx.createLinearGradient(0, -267, x, y);
-    offGrad.addColorStop(0, '#1f2224');
-    offGrad.addColorStop(.52, '#484c50');
-    offGrad.addColorStop(1, '#85898e');
+    offGrad.addColorStop(0, '#1a1d21');
+    offGrad.addColorStop(ridge, '#595d65');
+    offGrad.addColorStop(.94, '#35393f');
+    offGrad.addColorStop(1, '#969ba6');
     ringVanes.push({
       a,
       fillPath,
       strokePath,
       onGrad,
       offGrad,
-      offAlpha: .8 + .2 * Math.cos(a * 2 + .5)
+      offAlpha: .72 + .26 * Math.cos(a * 2 + .5)
     });
   }
 }
@@ -556,46 +585,24 @@ function paintVane(c, v, on, alpha = 1) {
   c.restore();
 }
 
-function ensureRingCache() {
-  buildVanes();
-  if (!ringOnLayer) {
-    ringOnLayer = document.createElement('canvas');
-    ringOnLayer.width = canvas.width;
-    ringOnLayer.height = canvas.height;
-    const oc = ringOnLayer.getContext('2d');
-    oc.setTransform(2, 0, 0, 2, 800, 800);
-    for (let i = 0; i < 200; i++) paintVane(oc, ringVanes[i], true, 1);
-  }
-  const isWide = wide.matches;
-  if (!ringOffLayer || ringWideState !== isWide) {
-    ringWideState = isWide;
-    if (!ringOffLayer) {
-      ringOffLayer = document.createElement('canvas');
-      ringOffLayer.width = canvas.width;
-      ringOffLayer.height = canvas.height;
+function drawScale() {
+  ctx.clearRect(-400, -400, 800, 800);
+  for (let i = 0; i < 100; i++) {
+    const a = turn * i / 100;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = i % 5 ? '#5c6060' : '#cdd2ce';
+    ctx.fillRect(-.65, -253, 1.3, i % 5 ? 4 : 9);
+    if (i % 25 === 0 && wide.matches) {
+      ctx.translate(0, -225);
+      ctx.rotate(-a);
+      ctx.font = '14px Menlo, monospace';
+      ctx.fillStyle = '#babdbd';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(i || '100', 0, 0);
     }
-    const oc = ringOffLayer.getContext('2d');
-    oc.setTransform(1, 0, 0, 1, 0, 0);
-    oc.clearRect(0, 0, ringOffLayer.width, ringOffLayer.height);
-    oc.setTransform(2, 0, 0, 2, 800, 800);
-    for (let i = 0; i < 200; i++) paintVane(oc, ringVanes[i], false, 1);
-    for (let i = 0; i < 100; i++) {
-      const a = turn * i / 100;
-      oc.save();
-      oc.rotate(a);
-      oc.fillStyle = i % 5 ? '#5c5f60' : '#ddd';
-      oc.fillRect(-.65, -253, 1.3, i % 5 ? 4 : 9);
-      if (i % 25 === 0 && isWide) {
-        oc.translate(0, -223);
-        oc.rotate(-a);
-        oc.font = '15px Menlo, monospace';
-        oc.fillStyle = '#babdbd';
-        oc.textAlign = 'center';
-        oc.textBaseline = 'middle';
-        oc.fillText(i || '100', 0, 0);
-      }
-      oc.restore();
-    }
+    ctx.restore();
   }
 }
 
@@ -603,7 +610,7 @@ function ensureRingCache() {
 function gapRay(idx) {
   const a = turn * (idx - .5) / 200;
   const twist = Math.sin(3 * a + .4);
-  const tx = 34 * twist;
+  const tx = 41 * twist;
   const ty = -361 + 11 * twist;
   const bx = 0;
   const by = -264;
@@ -626,64 +633,59 @@ function gapRay(idx) {
   };
 }
 
-wide.onchange = () => { lastValue = destination = undefined; ringWideState = null; update(); };
+// Clip to the changed part of the dial. Most frames update just one or two
+// fins and the pointer, without copying two full 1600 × 1600 canvases.
+function clearVanes(start, end) {
+  const a = gapRay(start), b = gapRay(end);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(a.bx, a.by);
+  ctx.lineTo(a.ox, a.oy);
+  ctx.arc(0, 0, 420, Math.atan2(a.oy, a.ox), Math.atan2(b.oy, b.ox));
+  ctx.lineTo(b.bx, b.by);
+  ctx.arc(0, 0, 264, Math.atan2(b.by, b.bx), Math.atan2(a.by, a.bx), true);
+  ctx.closePath();
+  ctx.clip();
+  ctx.clearRect(-400, -400, 800, 800);
+  ctx.restore();
+}
 
 function draw(n) {
   const clamped = Math.max(0, Math.min(100, n));
-  if (lastValue !== undefined && Math.abs(lastValue - clamped) < 0.0005) return;
+  const previous = lastValue;
+  if (previous !== undefined && Math.abs(previous - clamped) < .0005) return;
   lastValue = clamped;
   text(level, String(Math.round(clamped)));
   if (!ctx) {
-    $('.dial').style.setProperty('--capacity', clamped + '%');
+    dial.style.setProperty('--capacity', clamped + '%');
     return;
   }
-  ensureRingCache();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(ringOffLayer, 0, 0);
-
-  const exactVanes = clamped * 2;
-  const full = Math.floor(exactVanes);
-  const frac = exactVanes - full;
-
-  if (full >= 200) {
-    ctx.drawImage(ringOnLayer, 0, 0);
-  } else if (full > 0) {
-    ctx.save();
+  needle.style.transform = 'rotate(' + clamped / 100 + 'turn)';
+  if (clamped < 5 || previous === undefined || previous < 5) {
+    needle.style.setProperty('--power', Math.min(1, clamped / 5));
+  }
+  const count = 2 * clamped;
+  const first = Math.floor(Math.min(count, 2 * previous));
+  const last = Math.ceil(Math.max(count, 2 * previous));
+  const redraw = previous === undefined || last - first >= 200;
+  if (redraw) {
+    buildVanes();
     ctx.setTransform(2, 0, 0, 2, 800, 800);
-    const startRay = gapRay(0);
-    const endRay = gapRay(full);
-    const a0 = Math.atan2(startRay.oy, startRay.ox);
-    const a1 = Math.atan2(endRay.oy, endRay.ox);
-    ctx.beginPath();
-    ctx.moveTo(startRay.bx, startRay.by);
-    ctx.lineTo(startRay.ox, startRay.oy);
-    ctx.arc(0, 0, 420, a0, a1, false);
-    ctx.lineTo(endRay.ox, endRay.oy);
-    ctx.lineTo(endRay.bx, endRay.by);
-    ctx.arc(0, 0, 264, Math.atan2(endRay.by, endRay.bx), Math.atan2(startRay.by, startRay.bx), true);
-    ctx.closePath();
-    ctx.clip();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(ringOnLayer, 0, 0);
-    ctx.restore();
+    drawScale();
+    canvas.classList.add('ready');
+    dial.classList.add('drawn');
+  } else clearVanes(first, last);
+  for (let i = redraw ? 0 : first; i < (redraw ? 200 : last); i++) {
+    if (i + 1 > count) paintVane(ctx, ringVanes[i], false);
+    if (i < count) paintVane(ctx, ringVanes[i], true, Math.min(1, count - i));
   }
-
-  ctx.setTransform(2, 0, 0, 2, 800, 800);
-  if (full < 200 && frac > 0.005) {
-    paintVane(ctx, ringVanes[full], true, frac);
-  }
-
-  ctx.rotate(clamped * turn / 100);
-  ctx.fillStyle = 'white';
-  ctx.beginPath();
-  ctx.moveTo(-6, -263);
-  ctx.lineTo(6, -263);
-  ctx.lineTo(0, -254);
-  ctx.fill();
-  canvas.classList.add('ready');
-  $('.dial').classList.add('drawn');
 }
+
+wide.onchange = () => {
+  const value = lastValue;
+  lastValue = undefined;
+  draw(value);
+};
 
 function openPanel(open) {
   awake.closeMini();
@@ -830,6 +832,7 @@ $('#confirm button[type=reset]').onclick = event => {
   $('#general').reset();
   periods.forEach(select => select.selectedIndex = 0);
   awake.reset();
+  document.dispatchEvent(new Event('demo-reset'));
   accounts = samples();
   selected.splice(0, 3, 0, 6, 8);
   target = selected[1];
@@ -840,6 +843,28 @@ $('#confirm button[type=reset]').onclick = event => {
   showRows();
   applySettings();
 };
+
+const navToggle = $('#nav-toggle');
+navToggle.hidden = false;
+navToggle.onclick = () => navToggle.setAttribute('aria-expanded', navToggle.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!navToggle.contains(event.target)) navToggle.setAttribute('aria-expanded', false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+    navToggle.setAttribute('aria-expanded', false);
+    navToggle.focus();
+  }
+});
+
+const metrics = $$('.metrics button');
+metrics.forEach(button => {
+  button.disabled = false;
+  button.onclick = () => {
+    metrics.forEach(option => option.setAttribute('aria-pressed', option === button));
+    $('.board').dataset.part = button.dataset.part;
+  };
+});
 
 const awake = setupAwake();
 openChat(1);
@@ -853,16 +878,16 @@ if ('ResizeObserver' in window) {
 }
 
 // Pause hero animations when the section is off screen or the tab is hidden.
-const demoSection = $('#demo');
 function syncDemoVisibility() {
   const paused = !demoInView || document.hidden;
   demoSection.classList.toggle('paused', paused);
+  if (!paused && destination !== undefined && !motion) draw(destination);
   if (paused && motion) {
     cancelAnimationFrame(motion);
     motion = 0;
     if (destination !== undefined) draw(destination);
   }
-  if (document.hidden && frame) settle();
+  if (paused && frame) settle();
 }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
@@ -888,7 +913,7 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     entry.target.classList.add('shown');
     reveal.unobserve(entry.target);
   }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.awake-copy, .stage, #awake .note, .iphone-copy, .phone-demo').forEach(el => {
+  $$('.awake-copy, .stage, #awake .note, .performance-copy, .board, .iphone-copy, .phone-demo').forEach(el => {
     el.classList.add('reveal');
     reveal.observe(el);
   });
